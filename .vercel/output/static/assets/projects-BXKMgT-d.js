@@ -1,0 +1,1 @@
+import{r as e}from"./portfolio-yWtA85kB.js";var t=e;export{t as component};

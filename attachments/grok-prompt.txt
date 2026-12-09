@@ -1,0 +1,124 @@
+Rebuild my existing site (zighresume.grok.me) into a polished, multi-page "master resume" website for me, Zigh Rountree-Custer. Write everything in FIRST PERSON ("I"). Return the FULL code for every file, ready to publish, and organized so I can save it in a public GitHub repository (include a short README.md with a one-paragraph description and how to run it). Keep my existing stack and file structure if you can; keep routes working.
+
+THEME
+- Very cybersecurity and app-development themed. Background navy #071422, panels #0C1C30, borders #1C3554, body text #E8EEF6, muted text #B7C6D6.
+- Crimson accents: #DC143C for fills, borders and glows; #FF4D6A for any small crimson text (so it stays readable on navy).
+- Neon green for all interactive elements and highlights: #39FF14 (hover, focus rings, active nav, buttons, links, status dots).
+- Fonts: IBM Plex Mono for labels, nav and terminal text; IBM Plex Sans for body.
+- Everything must pass readable contrast, work on a phone first (360px wide and up), and respect prefers-reduced-motion.
+
+BACKGROUNDS (you generate the images)
+- Generate one hyper-realistic, photo-realistic, cinematic background image for each of the 8 pages yourself, using your built-in image generation. Do not use stock images and do not ask me to supply images. Save them in the project (for example /assets/bg/) as .webp, named bg-home.webp, bg-about.webp, bg-experience.webp, bg-certifications.webp, bg-labs.webp, bg-skills.webp, bg-education.webp, bg-contact.webp, plus a smaller mobile version of each named bg-<name>-sm.webp (about 960x540). If you cannot generate an image, use the CSS gradient fallback for that page so nothing looks broken.
+- Shared style for all 8 images: photo-realistic, cinematic lighting, shot on a full-frame camera, 16:9 wide (1920x1080 desktop). Dark and moody low-key exposure with large calm dark areas for text overlays. Color palette strictly deep navy blue (#071422) with crimson red (#DC143C) accents and neon green (#39FF14) glow. No text, no letters, no numbers, no logos, no watermarks, no brand marks, no readable screens, no real people, no faces, no official military insignia, no eagle globe and anchor, no seals, no flags with emblems.
+- Scene for each page:
+  1. Home (bg-home): a dark, empty penetration tester's workstation at night with three wide monitors showing blurred abstract terminal windows and network maps glowing neon green, a mechanical keyboard with faint green backlight, a thin crimson LED strip behind the monitors, deep navy shadows and subtle haze, nobody in the room, dark negative space on the left for text.
+  2. About (bg-about): a quiet, respectful dawn scene on a ridgeline, with a pair of worn tan combat boots and a plain helmet resting on a rock in the foreground and a distant line of small silhouetted figures in plain utility gear walking far away along the ridge, seen only as dark shapes from behind. Navy sky fading to a deep crimson glow at the horizon and a faint green-tinted mist in the valley. Solemn and dignified, with no insignia, patches, name tapes or faces.
+  3. Experience (bg-experience): a modern security operations center in low light with a long curved video wall of abstract dashboards and glowing line charts with no readable text, empty chairs and desks, neon green data glow reflected on the glossy floor, a few small crimson alert indicators, deep navy ambient light, no people.
+  4. Certifications (bg-certifications): a long perspective view down a dark data center aisle between rows of black server racks, thousands of tiny neon green status LEDs with a handful of crimson LEDs, neatly routed cables, navy ambient light, floor reflections, no people, no labels or signage.
+  5. Labs and Projects (bg-labs): an abstract 3D network visualization in deep navy space with hundreds of glowing neon green nodes joined by thin luminous links, bright packet streams along the lines, and one cluster and one path highlighted in crimson to suggest a detected attack path, soft depth of field, no text or labels.
+  6. Skills (bg-skills): a tidy developer desk at night with a laptop and monitor showing blurred dark-mode code editor panes glowing neon green with a little crimson (no readable text), a smartphone showing a blank dark app interface with glowing green outlines, a notebook and a mug, a thin crimson lamp edge, a navy room with a faint city glow behind, nobody in frame.
+  7. Education (bg-education): a quiet late-night study corner by a tall window overlooking a blurred navy city skyline at dusk with a thin crimson glow on the horizon, a closed notebook, a plain unmarked book, a pen, and an open laptop with a soft neon green glow and no readable content, no school logos, crests or signage, nobody in the scene.
+  8. Contact (bg-contact): a wide night horizon where glowing fiber-optic light trails and thin connection arcs stretch across the sky like a global network, long-exposure neon green streaks, a few crimson pulse points, a distant silhouetted data center and antenna towers, deep navy sky with faint stars, no text, no logos, no people.
+- If a generated image contains any readable text, logo, face or insignia, regenerate that image before using it.
+- Put a dark navy overlay on every background: linear-gradient from rgba(7,20,34,0.78) at the top to rgba(7,20,34,0.92) at the bottom, plus a faint crimson-to-green edge glow. Text sits on panels or on this overlay so it is always readable.
+- Subtle parallax on desktop only: the image moves about 20 to 30 percent slower than the scroll using a transform translate3d driven by requestAnimationFrame (do NOT use background-attachment: fixed, it breaks on iPhones). Disable parallax when prefers-reduced-motion is set, on touch devices, and under 768px width.
+- Lightweight fallback on phones: under 768px, load the -sm image through a <picture> element or media queries with loading="lazy" (the home hero may load eagerly), and no parallax. If an image is missing or fails to load, show a pure CSS navy gradient with a faint grid, so there are no broken image icons.
+- Use object-fit: cover, decoding="async", explicit width/height to avoid layout shift, and alt="" with aria-hidden since the images are decorative.
+
+SHARED LAYOUT AND INTERACTIVITY
+- Sticky top nav with 8 links: Home, About, Experience, Certifications, Labs, Skills, Education, Contact. On phones it becomes a hamburger that opens a full-height drawer with large (44px+) tap targets. Active page highlighted in neon green. Skip-to-content link. Scroll progress bar (neon green) at the top.
+- Smooth page and section transitions (short fade/slide, about 200ms).
+- Terminal intro on Home: types "zigh@nashville:~$ whoami" then my name and "USMC veteran | moving into cybersecurity | builds apps and sites". Include a visible "Skip" button, show it only once per session (sessionStorage), and skip automatically with reduced motion.
+- Mini command terminal (opens with the "/" key or a ">_" button in the nav, works on touch with a text input). Commands: help, whoami, ls (lists the pages), open <page> (navigates), certs, labs, links, clear. Unknown commands print a friendly error. Keep it small and not required to use the site.
+- Cards: hover lift with a neon green glow border on desktop, press feedback on touch, expandable on tap/click with smooth height animation and proper aria-expanded.
+- Footer on every page: LinkedIn, GitHub, TryHackMe icon links, "Nashville, TN | open to remote", and a "Back to top" button.
+- Per-page <title> and meta description (for example "Experience | Zigh Rountree-Custer"), plus a shared og:image.
+- Semantic HTML, keyboard accessible, visible focus rings in neon green.
+
+RULES (follow exactly)
+- Do NOT mention CompTIA Security+ or any Security+ exam anywhere, in any form.
+- Do NOT include any phone number, email address, street address, family details, pay or salary, VA disability or VA rating, or medical information. Do not include license numbers or ID numbers.
+- Do NOT invent jobs, dates, awards, certifications, projects, tools or numbers. Use only the facts below. If something is not listed below, leave it out.
+- Anything in progress must be labeled "In progress" and never shown as completed.
+- Contact is by the three profile links only (no contact form that sends to an email, no mailto).
+
+PAGES AND CONTENT
+
+1) HOME (/)
+- Terminal intro as above. Headline: "Zigh Rountree-Custer". Subline (headline): "Aspiring Penetration Tester | SOC Analyst". Under it: "U.S. Marine Corps veteran moving into cybersecurity. I also build apps and sites."
+- Info tiles: "Track: Aspiring Penetration Tester | SOC Analyst", "Study: Golden Gate University, A.A. starts Jan 2027", "Build: App and site development", "Base: Nashville, TN, open to remote".
+- Stat tiles (animated count-up when scrolled into view): "6 years in the Marine Corps (Mar 2018 to Jul 2024)", "3 cybersecurity certificates and course completions in 2026", "1 hands-on lab evidence report", "2 overseas deployments".
+- Two big buttons: "See my experience" and "See my labs".
+- Short "What I'm looking for" line: entry-level penetration testing and SOC / security operations roles, Nashville TN or remote.
+
+2) ABOUT (/about)
+- Background: respectful Marine scene. Tone on this page is calm and respectful.
+- My story, first person, 3 short paragraphs built only from these facts: I served as a U.S. Marine Corps infantry mortarman from March 2018 to July 2024 and was honorably discharged; two overseas deployments (Indo-Pacific and Middle East regions); the work was a crew, a radio, a clock, and full accountability of the gear. After the Corps I led patrol operations for Archangel Protective Services in Nashville (May 2025 to June 2026): site coverage, incident response and the written report after. I am training for entry-level security operations and cybersecurity analyst work, I build apps and sites, and I am starting my A.A. in General Studies at Golden Gate University in January 2027. Also: six years of Marine Corps leadership, discipline and accountability under pressure, plus civilian incident response and reporting, carry over to alert triage and clear documentation.
+- "Service" section (expandable cards): 
+  * Role: Lance Corporal (E3), Infantry Mortarman (MOS 0341), U.S. Marine Corps, Mar 2018 to Jul 2024, honorable discharge, two overseas deployments. Show the rank as "Lance Corporal (E3)".
+  * Training timeline (from my Joint Services Transcript): Recruit Training (Mar to Jun 2018); Basic Infantry Marine (Jun to Aug 2018); Infantry Mortarman course (Aug to Sep 2018); Leading Marines distance education (Dec 2018 to May 2019); Lance Corporals Leadership and Ethics Seminar (May 2019); Risk Management course (Oct 2018); Defensive driving and collision avoidance courses (Jun 2020); Advanced Mortarman course (Jan to Mar 2023).
+  * Awards: Good Conduct Medal, Global War on Terrorism Expeditionary Medal, Sea Service Deployment Ribbon (2 awards), Expert Rifle Badge.
+  * Leadership: I led and mentored teams of up to 36 personnel, and I trained and developed over 100 personnel in tactical operations, safety procedures and equipment handling. I managed safety, accountability and maintenance of up to $2 million in weapons systems, vehicles and operational equipment during overseas deployments.
+  * What it taught me: I trained and led junior Marines in equipment, radio communications and standard operating procedures; coordinated time-sensitive missions using standardized radio procedures and precise calculations under pressure; kept 100 percent accountability of weapons, optics and radios under strict operational security.
+  * Do not show any official Marine Corps logo, eagle-globe-anchor, seal or insignia anywhere.
+- Interests line: cybersecurity, app and site development, coaching.
+
+3) EXPERIENCE (/experience)
+- Vertical timeline with a neon green line; each entry is an expandable card; filter chips (All, Security, Leadership, Coaching) that show/hide entries.
+- Patrol Operations Lieutenant / Armed Security Officer, Archangel Protective Services, Nashville TN, May 2025 to Jun 2026. Led daily patrol operations across multiple commercial sites, supervising teams for consistent coverage and response times. Monitored for suspicious activity, responded to alarms and incidents, escalated to law enforcement and property management, and wrote detailed incident reports with timelines and actions taken. Trained staff on communication protocols and procedures; managed accountability for $113,000 in security equipment. (tags: Security, Leadership)
+- Gymnastics Coach, Gyminny Kids, Jul 2024 to Feb 2025. Taught advanced gymnastics and tumbling classes; oversaw safety, inspection and maintenance of gym equipment; mentored coaching staff on teaching methods and drill design. (tags: Coaching, Leadership)
+- Lance Corporal (E3), Infantry Mortarman (MOS 0341), U.S. Marine Corps, Mar 2018 to Jul 2024. Honorable discharge. Two overseas deployments (Indo-Pacific and Middle East). Trained and led junior Marines in equipment, radio communications and SOPs; enforced safety and discipline; coordinated time-sensitive missions with standardized radio procedures and precise calculations; kept 100 percent accountability of weapons, optics and radios; led and mentored teams of up to 36 personnel; trained and developed over 100 personnel; managed safety, accountability and maintenance of up to $2 million in weapons systems, vehicles and equipment while deployed overseas. (tags: Security, Leadership)
+- Gymnastics Instructor, Boost Gymnastics, Feb 2014 to Feb 2018. Coached advanced tumbling classes for competitive and recreational athletes; built structured skill progressions with a strong focus on safety and spotting. (tag: Coaching)
+- Add a note under the timeline: "Skills from the Corps and from security work that carry into SOC work: alert triage, incident reporting, documentation, working to a procedure, calm under pressure."
+
+4) CERTIFICATIONS (/certifications)
+- Background: server racks / network operations aisle. Cards flip or expand on tap. Three groups with headings.
+- Cybersecurity (completed): "NexGenT Cyber Security Associate (NCSA), October 2026"; "NexGenT Full Stack Network Associate (FSNA), September 2026"; "TryHackMe Pre Security, completed September 2026".
+- Licenses and safety: "Tennessee Armed Security Guard License"; "Active Shooter Response Certification"; "CPR/AED".
+- Coaching and fitness: "ISSA Certified Personal Trainer (CPT)"; "ISSA Certified Nutritionist"; "ISSA Certified Powerlifting Instructor"; "USA Gymnastics University Instructor Certification (April 2016)"; "USA Gymnastics University courses U112 and U113 (November 2021)"; "USA Gymnastics School of Judging rated judge credentials".
+- Do not show license numbers, expiration details or scanned certificates.
+- Add a small "Verification available on request through LinkedIn" line.
+
+5) LABS AND PROJECTS (/labs)
+- Background: packet / network visualization.
+- Feature card: "NexGenT NCSA Hands-On Labs, September 2026, status: complete. Deliverable: a written evidence report (screenshots and findings)." Under it, 7 expandable lab cards (all done in an isolated lab on intentionally vulnerable machines):
+  1. Network reconnaissance: Nmap scan of a Metasploitable2 target; wireless scan with airodump-ng; a Google dork search exercise.
+  2. Vulnerability assessment: OpenVAS scan reporting 24 High, 40 Medium and 6 Low findings.
+  3. Exploitation (isolated lab): Metasploit vsftpd 2.3.4 backdoor exploit leading to a root shell on the lab target.
+  4. Password cracking: hashcat MD5 hash crack.
+  5. Network forensics: packet capture analysis showing an FTP exfiltration of a file named employee_database.csv on port 50082.
+  6. Memory forensics: Volatility 3 analysis of a memory dump.
+  7. File carving: recovering files with foremost.
+  Also list as a one-line chip row: "Python port scanner, cryptography labs, incident response labs".
+- "Home lab environment (ongoing, 2026 to present)": VirtualBox on Windows 11 with isolated lab networks; Kali Linux, Metasploitable2, OpenVAS, Ubuntu Server and Windows 11 guests; Nmap and OpenVAS scans against vulnerable targets; Wireshark with Npcap traffic analysis; OWASP Juice Shop tested with Burp Suite and OWASP ZAP; hashcat and VeraCrypt practice.
+- "This website": a multi-page site I designed and built with Grok; code in a public GitHub repo (link to https://github.com/TreeNuts24 for now).
+- A clearly labeled card with a crimson "IN PROGRESS" badge: "Currently building: Wazuh SIEM and Active Directory detection lab, simulating attacks, mapping them to MITRE ATT&CK and tuning detections." Do not describe it as finished and do not list results.
+
+6) SKILLS (/skills)
+- Background: app and web development workspace. Grouped chip clouds; tap a group to filter; each chip glows neon green on hover/tap.
+- Testing and offensive (lab use): Nmap, OpenVAS, Burp Suite, OWASP ZAP, Metasploit, hashcat, airodump-ng, OWASP Juice Shop.
+- Defensive and SOC concepts: alert triage, SIEM concepts (log correlation, alerting), log analysis, incident response, IOCs, threat detection, MITRE ATT&CK (familiarity), CIA triad, security controls.
+- Forensics: Wireshark and packet analysis, Volatility 3, foremost.
+- Networking: TCP/IP, OSI model, subnetting, VLANs, routing, DNS/DHCP/HTTP(S), secure protocols, Cisco Packet Tracer.
+- Systems and tools: Kali Linux, Ubuntu Server, Windows 11, Linux command line, VirtualBox, basic Python, VeraCrypt, cryptography concepts.
+- Professional: incident report writing, documentation, SOP adherence, team leadership and training, composure under pressure.
+- App and site development: "I build apps and sites with Grok" (no other tools or frameworks listed).
+
+7) EDUCATION (/education)
+- Background: late-night study desk.
+- Golden Gate University, A.A. in General Studies (Hybrid), full-time starting January 2027, expected December 2028. Label: "Upcoming".
+- Penn Foster High School, High School Diploma, February 2018.
+- NexGenT programs: Full Stack Network Associate (Sep 2026) and Cyber Security Associate (Oct 2026), both completed.
+- Military schooling: short card pointing to the training timeline on the About page.
+
+8) CONTACT (/contact)
+- Background: fiber-optic data horizon.
+- Heading "Let's connect". Three large neon green buttons that open in a new tab with rel="noopener noreferrer": LinkedIn https://www.linkedin.com/in/zighrountreecuster ; GitHub https://github.com/TreeNuts24 ; TryHackMe https://tryhackme.com/p/zghaykub .
+- Line: "The best way to reach me is LinkedIn. I'm looking for entry-level penetration testing and SOC analyst roles in Nashville, TN or remote."
+- No email, no phone, no address, no contact form.
+
+BUILD NOTES
+- Generate lightweight, dependency-free interactivity where possible. Keep the JS small. Lazy-load below-the-fold images.
+- Make sure all 8 routes work on refresh and direct link, the 404 page is on-theme with a "go home" link, and Lighthouse accessibility is as high as you can get it.
+- Before you answer, double-check the content against the RULES list (no Security+, no phone/email/address/family/pay/VA, nothing invented).
+- Return full code for every file with file paths as headings, then the README.md. It must be ready to publish and to save in a public GitHub repo.

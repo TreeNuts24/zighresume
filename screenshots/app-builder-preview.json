@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Zigh Rountree-Custer",
+      "hasCanvas": false,
+      "bodyTextLen": 1555,
+      "bodyTextHash": "43089e3725763de4d2ac2414e9eee0f68ba06c542498ee2b54743a5445181361",
+      "bodyTextPrefix": "Skip to content Zigh Rountree-Custer About Projects Skills Links",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Zigh Rountree-Custer",
+      "hasCanvas": false,
+      "bodyTextLen": 1555,
+      "bodyTextHash": "43089e3725763de4d2ac2414e9eee0f68ba06c542498ee2b54743a5445181361",
+      "bodyTextPrefix": "Skip to content Zigh Rountree-Custer About Projects Skills Links",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
