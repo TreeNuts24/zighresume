@@ -81,7 +81,7 @@ function HomePage() {
       </div>
 
       <p className="mt-6 max-w-3xl text-ink">
-        What I'm looking for: entry-level penetration testing and SOC / security operations roles, Nashville TN or remote.
+        What I'm looking for: entry-level penetration testing, SOC analyst, website development, and app development roles, Nashville TN or remote.
       </p>
     </Shell>
   );

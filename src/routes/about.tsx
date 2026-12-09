@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SERVICE } from "@/data/resume";
+import { AWARDS, SERVICE } from "@/data/resume";
 import { Shell } from "@/components/shell";
 import { Fold } from "@/components/ui";
 
@@ -37,7 +37,15 @@ function AboutPage() {
       <div className="mt-4 grid max-w-3xl gap-3">
         {SERVICE.map((item) => (
           <Fold key={item.title} id={"id" in item ? item.id : undefined} title={item.title}>
-            <p>{item.body}</p>
+            {"body" in item ? (
+              <p>{item.body}</p>
+            ) : (
+              <ul className="list-disc space-y-2 pl-5">
+                {AWARDS.map((award) => (
+                  <li key={award}>{award}</li>
+                ))}
+              </ul>
+            )}
           </Fold>
         ))}
       </div>

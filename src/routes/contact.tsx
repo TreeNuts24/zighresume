@@ -10,7 +10,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Reach Zigh Rountree-Custer on LinkedIn, GitHub, or TryHackMe. Looking for entry-level penetration testing and SOC analyst roles in Nashville or remote.",
+          "The best way to reach me is LinkedIn. I'm looking for entry-level penetration testing, SOC analyst, website development, and app development roles in Nashville, TN or remote.",
       },
     ],
   }),
@@ -30,7 +30,7 @@ function ContactPage() {
         ))}
       </div>
       <p className="mt-6 max-w-2xl">
-        The best way to reach me is LinkedIn. I'm looking for entry-level penetration testing and SOC analyst roles in Nashville, TN or remote.
+        The best way to reach me is LinkedIn. I'm looking for entry-level penetration testing, SOC analyst, website development, and app development roles in Nashville, TN or remote.
       </p>
     </Shell>
   );

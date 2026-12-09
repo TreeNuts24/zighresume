@@ -39,6 +39,7 @@ function ExperiencePage() {
         {jobs.map((job) => (
           <Fold key={job.role} title={job.role} meta={`${job.org} · ${job.when}`}>
             <p>{job.body}</p>
+            {"awards" in job ? <p className="mt-3">{job.awards}</p> : null}
             <p className="mt-3 font-mono text-sm text-signal">{job.tags.join(" · ")}</p>
           </Fold>
         ))}

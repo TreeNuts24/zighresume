@@ -11,6 +11,16 @@ export const PAGES = [
 
 export type PageSlug = (typeof PAGES)[number]["slug"];
 
+export const AWARDS = [
+  "Marine Corps Good Conduct Medal",
+  "National Defense Service Medal",
+  "Global War on Terrorism Expeditionary Medal",
+  "Global War on Terrorism Service Medal",
+  "Sea Service Deployment Ribbon (2)",
+  "Expert Rifle Qualification Badge (2)",
+  "Marksman Pistol Qualification Badge",
+] as const;
+
 export const LINKS = [
   {
     label: "LinkedIn",
@@ -45,7 +55,6 @@ export const SERVICE = [
   },
   {
     title: "Awards",
-    body: "Good Conduct Medal, Global War on Terrorism Expeditionary Medal, Sea Service Deployment Ribbon (2 awards), Expert Rifle Badge.",
   },
   {
     title: "Leadership",
@@ -78,6 +87,8 @@ export const JOBS = [
     when: "Mar 2018 to Jul 2024",
     tags: ["Security", "Leadership"],
     body: "Honorable discharge. Two overseas deployments (Indo-Pacific and Middle East). I trained and led junior Marines in equipment, radio communications, and SOPs. I enforced safety and discipline. I coordinated time-sensitive missions with standardized radio procedures and precise calculations. I kept 100 percent accountability of weapons, optics, and radios. I led and mentored teams of up to 36 personnel, trained and developed over 100 personnel, and managed safety, accountability, and maintenance of up to $2 million in weapons systems, vehicles, and equipment while deployed overseas.",
+    awards:
+      "Awards: Marine Corps Good Conduct Medal; National Defense Service Medal; Global War on Terrorism Expeditionary Medal; Global War on Terrorism Service Medal; Sea Service Deployment Ribbon (2); Expert Rifle Qualification Badge (2); Marksman Pistol Qualification Badge.",
   },
   {
     role: "Gymnastics Instructor",
