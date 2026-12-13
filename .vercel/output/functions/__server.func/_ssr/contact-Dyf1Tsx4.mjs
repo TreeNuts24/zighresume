@@ -1,6 +1,6 @@
-import { C as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-import { a as CONTACT$1, n as Shell, u as LINKS } from "./router-B4lxd-Ax.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/contact-CuZ_mFOx.js
+import { S as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
+import { a as CONTACT$1, n as Shell, u as LINKS } from "./router-BbPQaygC.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/contact-Dyf1Tsx4.js
 var import_jsx_runtime = require_jsx_runtime();
 function ContactPage() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Shell, {
@@ -21,11 +21,6 @@ function ContactPage() {
 						className: "btn",
 						href: `mailto:${CONTACT$1.email}`,
 						children: CONTACT$1.email
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-						className: "btn btn-ghost",
-						href: CONTACT$1.phoneHref,
-						children: CONTACT$1.phone
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 						className: "btn btn-ghost",

@@ -22,8 +22,6 @@ export const JUMPS = [
 
 export const CONTACT = {
   email: "zghaykub@gmail.com",
-  phone: "(615) 753-2018",
-  phoneHref: "tel:+16157532018",
   resume: "/resume.pdf",
 } as const;
 
@@ -53,7 +51,7 @@ export const LINKS = [
 ] as const;
 
 export const STATS = [
-  { value: 6, label: "years in the Marine Corps (Mar 2018 to Jul 2024)" },
+  { value: 6, label: "6+ years in the Marine Corps (Mar 2018 to Jul 2024)" },
   { value: 3, label: "cybersecurity certificates and course completions in 2026" },
   { value: 1, label: "hands-on lab evidence report" },
   { value: 2, label: "overseas deployments" },
@@ -84,7 +82,7 @@ export const SERVICE = [
 
 export const JOBS = [
   {
-    role: "Armed Security Officer",
+    role: "Patrol Operations Lieutenant",
     org: "Archangel Protective Services, Nashville, TN",
     when: "May 2025 to Jun 2026",
     tags: ["Security", "Leadership"],
@@ -147,7 +145,7 @@ export const CERT_GROUPS = [
 export const LABS = [
   {
     title: "Network reconnaissance",
-    body: "Nmap scan of a Metasploitable2 target, a wireless scan with airodump-ng, and a Google dork search exercise. Done in an isolated lab on intentionally vulnerable machines.",
+    body: "Nmap scan of a Metasploitable2 target and a Google dork search exercise, both on intentionally vulnerable machines in an isolated lab. Wireless scan with airodump-ng against an isolated, authorized test access point.",
   },
   {
     title: "Vulnerability assessment",
@@ -203,13 +201,13 @@ export const SKILL_GROUPS = [
     id: "soc",
     label: "SOC, defensive, and monitoring",
     proof: "Packet-capture, memory-dump, and file-carving labs, plus a written evidence report. SIEM and ATT&CK are study-level, not a finished detection lab.",
-    items: ["Wireshark", "Volatility 3", "foremost", "Alert triage", "Log analysis", "Incident response", "IOCs", "Threat detection", "SIEM concepts", "MITRE ATT&CK", "CIA triad", "Security controls"],
+    items: ["Wireshark", "Volatility 3", "foremost", "Alert triage", "Log analysis", "Incident response", "IOCs", "SIEM concepts", "MITRE ATT&CK", "CIA triad", "Security controls"],
   },
   {
     id: "network",
     label: "Networking and operating systems",
     proof: "NexGenT Full Stack Network Associate, Sep 2026. Home lab runs Kali, Ubuntu Server, and Windows guests in VirtualBox.",
-    items: ["TCP/IP", "OSI model", "Subnetting", "VLANs", "Routing", "DNS, DHCP, HTTP(S)", "Secure protocols", "Cisco Packet Tracer", "Kali Linux", "Ubuntu Server", "Windows 11", "Linux command line", "VirtualBox"],
+    items: ["TCP/IP", "OSI model", "Subnetting", "VLANs", "Routing", "DNS, DHCP, HTTP(S)", "SSH", "TLS/HTTPS", "DNSSEC", "Cisco Packet Tracer", "Kali Linux", "Ubuntu Server", "Windows 11", "Linux command line", "VirtualBox"],
   },
   {
     id: "web",
@@ -226,7 +224,7 @@ export const SKILL_GROUPS = [
   {
     id: "ops",
     label: "Operational execution and documentation",
-    proof: "NCSA evidence report. Incident reports in armed security work. Six years of Marine Corps accountability.",
+    proof: "NCSA evidence report. Incident reports in armed security work. 6+ years of Marine Corps accountability.",
     items: ["Documentation", "SOP adherence", "Incident reports", "Troubleshooting under pressure", "Team leadership", "Reliability"],
   },
 ] as const;

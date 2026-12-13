@@ -25,7 +25,7 @@ const METHOD = `How I approach a problem, a lab, or a target
 Lab example, NexGenT NCSA, September 2026
 Recon, an OpenVAS assessment, an isolated exploit lab, hash cracking, a wireless scan.
 Packet-capture, memory-dump, and file-carving work, then a written evidence report.
-Targets were intentionally vulnerable machines in an isolated lab.`;
+Targets were intentionally vulnerable machines in an isolated lab. The wireless scan used an isolated, authorized test access point.`;
 
 const DEV = `Why web and app work is on my list
 I am learning how systems are built because that is part of learning how they break.
@@ -46,7 +46,7 @@ I write the scope down, I verify the result, and I keep the report clean.
 If that is the junior you want on a team, email zghaykub@gmail.com and take 10 minutes.`;
 
 const ABOUT = `Zigh Rountree-Custer
-6-year U.S. Marine Corps veteran. Infantry mortarman, March 2018 to July 2024. Honorable discharge.
+6+ years as a U.S. Marine Corps veteran. Infantry mortarman, March 2018 to July 2024. Honorable discharge.
 Starting a Cybersecurity degree at Golden Gate University in January 2027. Starting, not finished.
 Primary target: entry-level penetration testing and SOC analyst roles.
 Secondary: entry-level web and app development. Active learning, not prior agency work.
@@ -58,7 +58,7 @@ NCSA labs: recon scans, an OpenVAS assessment, an isolated exploit lab, hash cra
 Juice Shop tested with Burp and ZAP. Lab targets only.
 
 SOC, defensive, and monitoring
-Wireshark, Volatility 3, foremost, alert triage, log analysis, incident response, IOCs, threat detection.
+Wireshark, Volatility 3, foremost, alert triage, log analysis, incident response, IOCs.
 SIEM concepts, MITRE ATT&CK, CIA triad, and security controls are study-level. Not a finished detection lab.
 Packet-capture, memory-dump, and file-carving labs, plus a written evidence report.
 
@@ -66,7 +66,7 @@ Scripting used on those labs
 Basic Python, a Python port scanner, cryptography labs, and VeraCrypt in the home lab.`;
 
 const NETWORK = `Networking and operating systems
-TCP/IP, OSI model, subnetting, VLANs, routing, DNS, DHCP, HTTP(S), secure protocols, Cisco Packet Tracer.
+TCP/IP, OSI model, subnetting, VLANs, routing, DNS, DHCP, HTTP(S), SSH, TLS/HTTPS, DNSSEC, Cisco Packet Tracer.
 Kali Linux, Ubuntu Server, Windows 11, the Linux command line, and VirtualBox.
 NexGenT Full Stack Network Associate, September 2026.
 Home lab: Kali, Ubuntu Server, and Windows guests in VirtualBox.`;
@@ -79,11 +79,11 @@ I build pages so I can see how a site is put together, and how a sloppy one fail
 const OPS = `Operational execution and documentation
 Documentation, SOP adherence, incident reports, troubleshooting under pressure, team leadership, reliability.
 NCSA evidence report.
-Armed security officer, Archangel Protective Services, Nashville, May 2025 to June 2026: site coverage, incident response, and the written report after.
-Six years of Marine Corps accountability. Two overseas deployments.`;
+Patrol Operations Lieutenant, Archangel Protective Services, Nashville, May 2025 to June 2026: site coverage, incident response, and the written report after.
+6+ years of Marine Corps accountability. Two overseas deployments.`;
 
 const LAB_FOCUS = `Hands-on focus
-TryHackMe Pre Security, completed September 2026. Daily practice is ongoing. No public write-up yet.
+TryHackMe Pre Security, completed September 2026. Lab work on TryHackMe and the home lab is ongoing. No public write-up yet.
 Home lab on VirtualBox: Kali Linux, Ubuntu Server, and Windows guests.
 Tools in rotation: Nmap, OpenVAS, Wireshark, Burp Suite, OWASP ZAP, hashcat, VeraCrypt, OWASP Juice Shop.`;
 
@@ -142,14 +142,6 @@ function dir(name: string, kids: Node[]): DirNode {
   return { kind: "dir", name, kids };
 }
 
-const HIDDEN_NOTES: FileNode[] = [
-  file("why-hire-me", WHY),
-  file("methodology", METHOD),
-  file("dev-angle", DEV),
-  file("career-roadmap", ROADMAP),
-  file("flag.txt", FLAG),
-];
-
 const ROOT: DirNode = dir("", [
   file("about.txt", ABOUT),
   file("education.txt", EDUCATION),
@@ -162,7 +154,6 @@ const ROOT: DirNode = dir("", [
   ]),
   dir("labs", [file("focus.txt", LAB_FOCUS), file("methodology.txt", LAB_METHOD), file("track.txt", LAB_TRACK)]),
   dir("military", [file("execution.txt", EXECUTION), file("awards.txt", AWARDS)]),
-  dir(".hidden", HIDDEN_NOTES),
   file(".why-hire-me", WHY),
   file(".methodology", METHOD),
   file(".dev-angle", DEV),
@@ -188,7 +179,21 @@ export const COMMANDS = [
   "open",
 ] as const;
 
-const PAGES = ["home", "about", "experience", "certifications", "labs", "skills", "education", "contact"] as const;
+const OPEN_PAGES: Record<string, string> = {
+  home: "/",
+  about: "/about",
+  experience: "/experience",
+  certifications: "/certifications",
+  labs: "/labs",
+  skills: "/skills",
+  education: "/education",
+  contact: "/contact",
+  links: "/links",
+  projects: "/projects",
+  resume: "/resume.pdf",
+};
+
+const PAGE_NAMES = Object.keys(OPEN_PAGES);
 
 export function formatCwd(cwd: string[]) {
   return cwd.length ? `~/${cwd.join("/")}` : "~";
@@ -235,12 +240,6 @@ function entry(node: Node, long: boolean) {
   if (!long) return `${node.name}${slash}`;
   const mode = node.kind === "dir" ? "drwxr-xr-x" : "-rw-r--r--";
   return `${mode}  ${node.name}${slash}`;
-}
-
-function listDir(node: DirNode, all: boolean, long: boolean) {
-  const kids = visibleKids(node, all);
-  const lines = all ? [long ? "drwxr-xr-x  ." : ".", long ? "drwxr-xr-x  .." : ".."] : [];
-  return lines.concat(kids.map((kid) => entry(kid, long)));
 }
 
 function walk(node: DirNode, path: string[], all: boolean, visit: (path: string[], node: Node) => void) {
@@ -308,19 +307,87 @@ function tokenize(input: string) {
   return tokens;
 }
 
-function flags(args: string[]) {
-  const set = new Set<string>();
+function parseFlags(cmd: string, args: string[], short: string, long: string[]) {
+  const flags = new Set<string>();
   const rest: string[] = [];
+  const allowedShort = new Set(short.split(""));
+  const allowedLong = new Set(long);
   for (const arg of args) {
+    if (arg === "--") continue;
+    if (arg.startsWith("--")) {
+      if (!allowedLong.has(arg)) return { ok: false as const, error: `${cmd}: unknown option -- ${arg}` };
+      flags.add(arg);
+      continue;
+    }
     if (arg.startsWith("-") && arg.length > 1) {
-      if (arg.startsWith("--")) set.add(arg);
-      else for (const char of arg.slice(1)) set.add(char);
-    } else rest.push(arg);
+      for (const char of arg.slice(1)) {
+        if (!allowedShort.has(char)) return { ok: false as const, error: `${cmd}: unknown option -- -${char}` };
+        flags.add(char);
+      }
+      continue;
+    }
+    rest.push(arg);
   }
-  return { set, rest };
+  return { ok: true as const, flags, rest };
+}
+
+function bytesOf(node: Node) {
+  return node.kind === "dir" ? 4096 : node.body.length;
+}
+
+function humanSize(bytes: number) {
+  if (bytes < 1024) return String(bytes);
+  return `${(bytes / 1024).toFixed(1)}K`;
+}
+
+function longEntry(name: string, node: Node | null, human: boolean) {
+  const directory = name === "." || name === ".." || node?.kind === "dir";
+  const mode = directory ? "drwxr-xr-x" : "-rw-r--r--";
+  const size = node ? bytesOf(node) : 4096;
+  const shown = human ? humanSize(size).padStart(6) : String(size).padStart(6);
+  const slash = directory && name !== "." && name !== ".." ? "/" : "";
+  return `${mode}  zigh  ${shown}  Dec 12 2026  ${name}${slash}`;
+}
+
+function listDir(node: DirNode, mode: "plain" | "almost" | "all", long: boolean, human: boolean) {
+  const kids = visibleKids(node, mode !== "plain");
+  const lines: string[] = [];
+  if (mode === "all" || long) {
+    lines.push(long ? longEntry(".", node, human) : ".");
+    lines.push(long ? longEntry("..", null, human) : "..");
+  }
+  for (const kid of kids) {
+    if (mode === "almost" && (kid.name === "." || kid.name === "..")) continue;
+    lines.push(long ? longEntry(kid.name, kid, human) : entry(kid, false));
+  }
+  return lines;
 }
 
 export type ExecResult = { state: TermState; output: string[]; clear?: boolean; open?: string };
+
+function globMatch(name: string, pattern: string) {
+  const source = pattern.replace(/[.+^${}()|[\]\\]/g, "\\$&").replaceAll("*", ".*").replaceAll("?", ".");
+  return new RegExp(`^${source}$`).test(name);
+}
+
+function collect(node: DirNode, base: string[]) {
+  const rows: { path: string[]; node: Node }[] = [];
+  const visit = (dir: DirNode, path: string[]) => {
+    for (const kid of [...dir.kids].sort((a, b) => a.name.localeCompare(b.name))) {
+      const next = [...path, kid.name];
+      rows.push({ path: next, node: kid });
+      if (kid.kind === "dir") visit(kid, next);
+    }
+  };
+  visit(node, base);
+  return rows;
+}
+
+function showPath(base: string[], full: string[], fromRoot: boolean) {
+  if (fromRoot) return `/${full.join("/")}`;
+  if (base.length === 0) return `./${full.join("/")}`;
+  return full.join("/");
+}
 
 export function exec(state: TermState, raw: string, history: string[] = []): ExecResult {
   const tokens = tokenize(raw);
@@ -332,39 +399,41 @@ export function exec(state: TermState, raw: string, history: string[] = []): Exe
     return {
       state,
       output: [
-        "help                 command list",
-        "whoami [--verbose]   short professional snapshot",
-        "skills [--deep]      skill files, or the full text",
-        "resume               one-screen summary",
-        "contact              email, GitHub, availability",
-        "ls [-a|-la] [path]   list a directory",
-        "cd [path]            change directory",
-        "pwd                  print working directory",
-        "cat <file>           read a file",
-        "tree [-a]            show folders and files",
-        "find <keyword>       search names and text, including hidden files",
-        "grep <keyword>       search file text, including hidden files",
-        "history              commands you have run",
-        "clear                clear the screen",
-        "open <page>          open a page on this site",
+        "help                     command list",
+        "whoami [--verbose]       short professional snapshot",
+        "skills [--deep]          skill files, or the full text",
+        "resume                   one-screen summary",
+        "contact                  email, GitHub, availability",
+        "ls [-l|-al|-lah|-A|--all] [path]",
+        "cd [path]                change directory",
+        "pwd                      print working directory",
+        "cat <file> [file...]     read one or more files",
+        "tree [-a]                show folders and files",
+        "find <keyword>           search names and text, including hidden files",
+        "find . | find / | find <path> -name <pattern>",
+        "grep [-i|-r] <keyword>   search file text, including hidden files",
+        "history                  commands you have run",
+        "clear                    clear the screen",
+        "open <page>              home, about, experience, certifications, labs,",
+        "                         skills, education, contact, links, projects, resume",
         "Tip: curious reviewers try `ls -la`, `find`, or `grep`.",
       ],
     };
   }
   if (cmd === "pwd") return { state, output: [formatCwd(state.cwd)] };
   if (cmd === "whoami") {
-    const verbose = args.includes("--verbose") || args.includes("-v");
-    if (!verbose) {
-      return {
-        state,
-        output: [
-          "Zigh Rountree-Custer. 6-year U.S. Marine Corps veteran.",
-          "Starting a Cybersecurity degree at Golden Gate University in January 2027.",
-          "Entry-level pentesting and SOC. Apprentice web and app work.",
-        ],
-      };
-    }
-    return { state, output: ABOUT.split("\n") };
+    const parsed = parseFlags(cmd, args, "v", ["--verbose"]);
+    if (!parsed.ok) return { state, output: [parsed.error] };
+    if (parsed.rest.length) return { state, output: ["whoami: extra operand"] };
+    if (parsed.flags.has("v") || parsed.flags.has("--verbose")) return { state, output: ABOUT.split("\n") };
+    return {
+      state,
+      output: [
+        "Zigh Rountree-Custer. 6+ years as a U.S. Marine Corps veteran.",
+        "Starting a Cybersecurity degree at Golden Gate University in January 2027.",
+        "Entry-level pentesting and SOC. Apprentice web and app work.",
+      ],
+    };
   }
   if (cmd === "contact") return { state, output: CONTACT.split("\n") };
   if (cmd === "resume") {
@@ -372,7 +441,7 @@ export function exec(state: TermState, raw: string, history: string[] = []): Exe
       state,
       output: [
         "Zigh Rountree-Custer",
-        "6-year U.S. Marine Corps veteran. Infantry mortarman, 2018 to 2024. Honorable discharge.",
+        "6+ years as a U.S. Marine Corps veteran. Infantry mortarman, 2018 to 2024. Honorable discharge.",
         "Starting a Cybersecurity degree at Golden Gate University in January 2027.",
         "Primary: entry-level penetration testing and SOC analyst.",
         "Secondary: entry-level web and app development. Active learning, not prior agency work.",
@@ -382,54 +451,119 @@ export function exec(state: TermState, raw: string, history: string[] = []): Exe
     };
   }
   if (cmd === "skills") {
-    if (args.includes("--deep")) return { state, output: ["# skills/cybersecurity.txt", ...CYBER.split("\n"), "", "# skills/networking_os.txt", ...NETWORK.split("\n"), "", "# skills/web_dev.txt", ...WEB.split("\n"), "", "# skills/operations.txt", ...OPS.split("\n")] };
+    const parsed = parseFlags(cmd, args, "", ["--deep"]);
+    if (!parsed.ok) return { state, output: [parsed.error] };
+    if (parsed.flags.has("--deep")) {
+      return {
+        state,
+        output: ["# skills/cybersecurity.txt", ...CYBER.split("\n"), "", "# skills/networking_os.txt", ...NETWORK.split("\n"), "", "# skills/web_dev.txt", ...WEB.split("\n"), "", "# skills/operations.txt", ...OPS.split("\n")],
+      };
+    }
     return { state, output: ["skills/cybersecurity.txt", "skills/networking_os.txt", "skills/web_dev.txt", "skills/operations.txt", "Run skills --deep or cat a file."] };
   }
   if (cmd === "cd") {
-    const target = args[0] ?? "~";
+    const parsed = parseFlags(cmd, args, "", []);
+    if (!parsed.ok) return { state, output: [parsed.error] };
+    const target = parsed.rest[0] ?? "~";
     const found = resolve(state.cwd, target);
     if (!found.ok) return { state, output: [`cd: ${found.error}`] };
     if (found.node.kind !== "dir") return { state, output: [`cd: ${target}: not a directory`] };
     return { state: { cwd: found.path }, output: [] };
   }
   if (cmd === "ls") {
-    const { set, rest } = flags(args);
-    const all = set.has("a");
-    const long = set.has("l");
-    const target = rest[0] ?? ".";
+    const parsed = parseFlags(cmd, args, "alAh", ["--all"]);
+    if (!parsed.ok) return { state, output: [parsed.error] };
+    const all = parsed.flags.has("a") || parsed.flags.has("--all");
+    const almost = parsed.flags.has("A") && !all;
+    const long = parsed.flags.has("l");
+    const human = parsed.flags.has("h");
+    const mode = all ? "all" : almost ? "almost" : "plain";
+    const target = parsed.rest[0] ?? ".";
     const found = resolve(state.cwd, target);
     if (!found.ok) return { state, output: [`ls: ${found.error}`] };
-    if (found.node.kind === "file") return { state, output: [entry(found.node, long)] };
-    const lines = listDir(found.node, all, long);
-    return { state, output: lines.length ? lines : ["(empty)"] };
+    if (found.node.kind === "file") return { state, output: [long ? longEntry(found.node.name, found.node, human) : found.node.name] };
+    return { state, output: listDir(found.node, mode, long, human) };
   }
   if (cmd === "cat") {
-    if (!args[0]) return { state, output: ["cat: missing file"] };
-    const found = resolve(state.cwd, args[0]);
-    if (!found.ok) return { state, output: [`cat: ${found.error}`] };
-    if (found.node.kind !== "file") return { state, output: [`cat: ${args[0]}: is a directory`] };
-    return { state, output: found.node.body.split("\n") };
+    const parsed = parseFlags(cmd, args, "", []);
+    if (!parsed.ok) return { state, output: [parsed.error] };
+    if (!parsed.rest.length) return { state, output: ["cat: missing file"] };
+    const output: string[] = [];
+    for (const name of parsed.rest) {
+      const found = resolve(state.cwd, name);
+      if (!found.ok) {
+        output.push(`cat: ${found.error}`);
+        continue;
+      }
+      if (found.node.kind !== "file") {
+        output.push(`cat: ${name}: is a directory`);
+        continue;
+      }
+      if (output.length) output.push("");
+      output.push(...found.node.body.split("\n"));
+    }
+    return { state, output };
   }
   if (cmd === "tree") {
-    const { set, rest } = flags(args);
-    const found = resolve(state.cwd, rest[0] ?? ".");
+    const parsed = parseFlags(cmd, args, "a", ["--all"]);
+    if (!parsed.ok) return { state, output: [parsed.error] };
+    const found = resolve(state.cwd, parsed.rest[0] ?? ".");
     if (!found.ok) return { state, output: [`tree: ${found.error}`] };
     if (found.node.kind !== "dir") return { state, output: [found.node.name] };
     const label = found.path.length ? found.path[found.path.length - 1] : ".";
-    return { state, output: [`${label}`, ...treeLines(found.node, "", set.has("a"))] };
+    return { state, output: [label, ...treeLines(found.node, "", parsed.flags.has("a") || parsed.flags.has("--all"))] };
   }
-  if (cmd === "find" || cmd === "grep") {
-    const keyword = args.filter((arg) => !arg.startsWith("-")).join(" ");
-    if (!keyword) return { state, output: [`${cmd}: give a keyword. Example: ${cmd} pentest`] };
-    const hits = search(keyword).filter((hit) => cmd === "find" || hit.includes(": "));
-    if (!hits.length) return { state, output: [`${cmd}: no matches for ${keyword}`] };
+  if (cmd === "grep") {
+    const parsed = parseFlags(cmd, args, "ir", []);
+    if (!parsed.ok) return { state, output: [parsed.error] };
+    const keyword = parsed.rest.join(" ");
+    if (!keyword) return { state, output: ["grep: give a keyword. Example: grep pentest"] };
+    const hits = search(keyword).filter((hit) => hit.includes(": "));
+    if (!hits.length) return { state, output: [`grep: no matches for ${keyword}`] };
+    return { state, output: hits };
+  }
+  if (cmd === "find") {
+    let pathArg = "";
+    let namePattern = "";
+    const words: string[] = [];
+    for (let index = 0; index < args.length; index += 1) {
+      const arg = args[index];
+      if (arg === "-name") {
+        const pattern = args[index + 1];
+        if (!pattern) return { state, output: ["find: missing argument to -name"] };
+        namePattern = pattern;
+        index += 1;
+        continue;
+      }
+      if (arg.startsWith("-")) return { state, output: [`find: unknown option -- ${arg}`] };
+      words.push(arg);
+    }
+    if (namePattern || (words.length === 1 && (words[0] === "." || words[0] === "/" || words[0] === "~" || resolve(state.cwd, words[0]).ok))) {
+      pathArg = words[0] ?? ".";
+      if (words.length > 1) return { state, output: ["find: extra operand"] };
+      const found = resolve(state.cwd, pathArg === "/" ? "/" : pathArg);
+      if (!found.ok) return { state, output: [`find: ${found.error}`] };
+      if (found.node.kind === "file") {
+        const shown = pathArg.startsWith("/") || pathArg === "/" ? `/${found.path.join("/")}` : pathArg;
+        if (namePattern && !globMatch(found.node.name, namePattern)) return { state, output: ["find: no matches"] };
+        return { state, output: [shown] };
+      }
+      const fromRoot = pathArg === "/";
+      const rows = collect(found.node, found.path).filter((row) => !namePattern || globMatch(row.path[row.path.length - 1] ?? "", namePattern));
+      if (!rows.length) return { state, output: ["find: no matches"] };
+      return { state, output: rows.map((row) => showPath(found.path, row.path, fromRoot)) };
+    }
+    const keyword = words.join(" ");
+    if (!keyword) return { state, output: ["find: give a path or keyword. Example: find . or find pentest"] };
+    const hits = search(keyword);
+    if (!hits.length) return { state, output: [`find: no matches for ${keyword}`] };
     return { state, output: hits };
   }
   if (cmd === "open") {
     const name = (args[0] ?? "").toLowerCase();
-    const match = PAGES.find((page) => page === name);
-    if (!match) return { state, output: [`open: unknown page. Try: ${PAGES.join(", ")}`] };
-    return { state, output: [`Opening ${match}.`], open: match === "home" ? "/" : `/${match}` };
+    const target = OPEN_PAGES[name];
+    if (!target) return { state, output: [`open: unknown page. Try: ${PAGE_NAMES.join(", ")}`] };
+    return { state, output: [`Opening ${name}.`], open: target };
   }
   if (cmd === "history") {
     return { state, output: history.length ? history.map((line, index) => `${index + 1}  ${line}`) : ["No commands yet."] };
@@ -460,7 +594,7 @@ export function suggest(cwd: string[], buffer: string): { next: string; options:
     return { next: buffer, options: flagOptions };
   }
   if (command === "open") {
-    const options = PAGES.filter((page) => page.startsWith(partial.toLowerCase()));
+    const options = PAGE_NAMES.filter((page) => page.startsWith(partial.toLowerCase()));
     if (options.length === 1) return { next: swapLast(buffer, options[0]), options };
     return { next: buffer, options: [...options] };
   }
@@ -477,10 +611,12 @@ export function suggest(cwd: string[], buffer: string): { next: string; options:
 }
 
 function flagsFor(command: string) {
-  if (command === "ls") return ["-a", "-l", "-la", "-al"];
+  if (command === "ls") return ["-a", "-l", "-al", "-lah", "-A", "--all"];
   if (command === "tree") return ["-a"];
   if (command === "whoami") return ["--verbose"];
   if (command === "skills") return ["--deep"];
+  if (command === "grep") return ["-i", "-r"];
+  if (command === "find") return ["-name"];
   return [];
 }
 

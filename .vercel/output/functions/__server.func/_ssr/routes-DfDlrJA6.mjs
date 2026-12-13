@@ -1,11 +1,11 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { C as require_jsx_runtime, X as require_react, b as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { a as CONTACT$1, f as SKILL_FILTERS, l as LAB_CHIPS, m as skillTone, n as Shell, o as CORE_STACK, p as SKILL_GROUPS, r as AWARDS$1, u as LINKS } from "./router-B4lxd-Ax.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-Dl76Jips.js
+import { S as require_jsx_runtime, Y as require_react } from "../_libs/@tanstack/react-router+[...].mjs";
+import { a as CONTACT$1, f as SKILL_FILTERS, l as LAB_CHIPS, m as skillTone, n as Shell, o as CORE_STACK, p as SKILL_GROUPS, r as AWARDS$1, u as LINKS } from "./router-BbPQaygC.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-DfDlrJA6.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var PROOF = [
-	"Daily hands-on practice on TryHackMe and a home lab",
+	"Ongoing lab work on TryHackMe, after Pre Security, and on a home lab",
 	"Built and shipped this live resume site",
 	"6+ years of Marine Corps execution under pressure",
 	"Available in Nashville / Middle TN or remote"
@@ -51,10 +51,9 @@ function HomePage() {
 								className: "tag tag-cyber",
 								children: skill
 							}, skill)),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 								className: "inline-flex min-h-11 items-center font-mono text-sm text-signal underline",
-								to: "/",
-								hash: "skills",
+								href: "/#skills",
 								children: "Full breakdown"
 							})
 						]
@@ -97,10 +96,9 @@ function HomePage() {
 								rel: "noopener noreferrer",
 								children: "GitHub"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
 								className: "btn btn-ghost",
-								to: "/",
-								hash: "work",
+								href: "/labs",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 									className: "sm:hidden",
 									children: "Labs"
@@ -138,7 +136,7 @@ function HomePage() {
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "Day 1: documentation, SOP discipline, and calm incident reporting." }),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "Lab work: recon, scanning, packet capture, memory analysis, and file carving." }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "Active focus: TryHackMe and a home lab, every day." })
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: "Active lab work on TryHackMe, after Pre Security, and on a home lab." })
 								]
 							})
 						]
@@ -225,9 +223,9 @@ function HomePage() {
 										children: item
 									}, item))
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 									className: "mt-3 inline-flex min-h-11 items-center text-signal underline",
-									to: "/labs",
+									href: "/labs",
 									children: "Lab notes"
 								})
 							]
@@ -237,7 +235,7 @@ function HomePage() {
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 									className: "font-mono text-xs text-signal",
-									children: "Daily"
+									children: "Ongoing"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 									className: "mt-2 text-xl font-semibold",
@@ -245,7 +243,7 @@ function HomePage() {
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 									className: "mt-2",
-									children: "Pre Security completed September 2026. Home lab practice is ongoing. No public write-up yet."
+									children: "Pre Security completed September 2026. Lab work on TryHackMe and the home lab is ongoing."
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 									className: "mt-3 inline-flex min-h-11 items-center text-signal underline",
@@ -253,23 +251,6 @@ function HomePage() {
 									target: "_blank",
 									rel: "noopener noreferrer",
 									children: "TryHackMe profile"
-								})
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
-							className: "card p-4 sm:p-5",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "font-mono text-xs text-muted",
-									children: "Open slots"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-									className: "mt-2 text-xl font-semibold",
-									children: "Next write-up and repo"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "mt-2",
-									children: "Reserved for future lab write-ups and GitHub repos. Nothing invented here."
 								})
 							]
 						})
@@ -376,7 +357,7 @@ function HomePage() {
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "mt-4 max-w-3xl text-muted",
-						children: "After the Corps: armed security officer, Archangel Protective Services, Nashville, May 2025 to Jun 2026. Site coverage, incident response, and the written report after."
+						children: "After the Corps: Patrol Operations Lieutenant, Archangel Protective Services, Nashville, May 2025 to Jun 2026. Site coverage, incident response, and the written report after."
 					})
 				]
 			})

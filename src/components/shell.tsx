@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { CONTACT, JUMPS, LINKS, type PageSlug } from "@/data/resume";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { CONTACT, LINKS, PAGES, type PageSlug } from "@/data/resume";
 import { exec, promptFor, QUICK_COMMANDS, suggest, type TermState } from "@/lib/terminal";
 
 const INTRO_KEY = "zigh-intro-seen";
@@ -36,8 +36,20 @@ export function Shell({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const pageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root) return;
+    for (const child of root.children) {
+      if (child.getAttribute("role") === "dialog") continue;
+      if (command) child.setAttribute("inert", "");
+      else child.removeAttribute("inert");
+    }
+  }, [command]);
+
   return (
-    <div className="relative min-h-screen text-ink">
+    <div ref={pageRef} className={`relative min-h-screen text-ink ${command ? "pb-[58vh] lg:pb-0 lg:pr-[28rem]" : ""}`}>
       <a className="skip" href="#content">
         Skip to content
       </a>
@@ -79,24 +91,22 @@ function Header({
   setMenu: (value: boolean) => void;
   onCommand: () => void;
 }) {
-  const path = useRouterState({ select: (state) => state.location.pathname });
-  const hash = useRouterState({ select: (state) => state.location.hash });
-
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-navy/90 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
-          <Link to="/" className="truncate text-sm font-semibold text-ink">
+        <div className="mx-auto flex h-14 w-full max-w-[1440px] items-center gap-2 px-3 sm:px-4">
+          <a href="/" className="shrink-0 truncate text-sm font-semibold text-ink">
             Zigh Rountree-Custer
-          </Link>
-          <nav aria-label="Sections" className="hidden items-center gap-1 lg:flex">
-            {JUMPS.map((item) => (
+          </a>
+          <nav aria-label="Pages" className="hidden flex-1 items-center justify-end xl:flex">
+            {PAGES.map((item) => (
               <Link
-                key={item.hash}
-                to="/"
-                hash={item.hash}
-                className={`nav-link inline-flex h-11 items-center px-2 font-mono text-sm ${path === "/" && hash === item.hash ? "text-signal" : "text-muted"}`}
-                aria-current={path === "/" && hash === item.hash ? "page" : undefined}
+                key={item.slug}
+                to={item.to}
+                activeOptions={{ exact: true }}
+                activeProps={{ className: "active text-signal" }}
+                inactiveProps={{ className: "text-muted" }}
+                className="nav-link inline-flex h-11 shrink-0 items-center whitespace-nowrap px-1.5 font-mono text-[11px] tracking-tight"
               >
                 {item.label}
               </Link>
@@ -108,7 +118,7 @@ function Header({
             </button>
             <button
               type="button"
-              className="inline-flex h-11 items-center rounded-lg border border-line px-3 font-mono text-sm text-signal lg:hidden"
+              className="inline-flex h-11 items-center rounded-lg border border-line px-3 font-mono text-sm text-signal xl:hidden"
               aria-expanded={menu}
               aria-controls="nav-drawer"
               onClick={() => setMenu(!menu)}
@@ -122,15 +132,16 @@ function Header({
         <nav
           id="nav-drawer"
           aria-label="Pages"
-          className="fixed inset-x-0 top-14 bottom-0 z-50 flex flex-col gap-1 overflow-auto bg-navy px-4 py-4 lg:hidden"
+          className="fixed inset-x-0 top-14 bottom-0 z-50 flex flex-col gap-1 overflow-auto bg-navy px-4 py-4 xl:hidden"
         >
-          {JUMPS.map((item) => (
+          {PAGES.map((item) => (
             <Link
-              key={item.hash}
-              to="/"
-              hash={item.hash}
-              className={`nav-link flex min-h-11 items-center rounded-xl px-3 font-mono text-lg ${path === "/" && hash === item.hash ? "text-signal" : "text-ink"}`}
-              aria-current={path === "/" && hash === item.hash ? "page" : undefined}
+              key={item.slug}
+              to={item.to}
+              activeOptions={{ exact: true }}
+              activeProps={{ className: "active text-signal" }}
+              inactiveProps={{ className: "text-ink" }}
+              className="nav-link flex min-h-11 items-center rounded-xl px-3 font-mono text-lg"
               onClick={() => setMenu(false)}
             >
               {item.label}
@@ -201,9 +212,6 @@ function Footer() {
           <a className="btn" href={`mailto:${CONTACT.email}`}>
             {CONTACT.email}
           </a>
-          <a className="btn btn-ghost" href={CONTACT.phoneHref}>
-            {CONTACT.phone}
-          </a>
           <a className="btn btn-ghost" href={CONTACT.resume} download>
             Download resume PDF
           </a>
@@ -224,17 +232,34 @@ function Footer() {
   );
 }
 
+const SHELL_KEY = "zigh-shell-v1";
+
+type ShellLine = { text: string; kind: "cmd" | "out" | "err" };
+
+function readShellSession(): { history: string[]; cwd: string[]; lines: ShellLine[] } | null {
+  try {
+    const raw = sessionStorage.getItem(SHELL_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { history?: string[]; cwd?: string[]; lines?: ShellLine[] };
+    if (!Array.isArray(parsed.history) || !Array.isArray(parsed.cwd) || !Array.isArray(parsed.lines)) return null;
+    return { history: parsed.history, cwd: parsed.cwd, lines: parsed.lines };
+  } catch {
+    return null;
+  }
+}
+
 function Command({ onClose }: { onClose: () => void }) {
   const navigate = useNavigate();
   const input = useRef<HTMLInputElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
-  const history = useRef<string[]>([]);
-  const cursor = useRef(-1);
+  const saved = readShellSession();
+  const history = useRef<string[]>(saved?.history ?? []);
+  const cursor = useRef(saved?.history.length ?? -1);
   const draft = useRef("");
-  const state = useRef<TermState>({ cwd: [] });
-  const [lines, setLines] = useState<{ text: string; kind: "cmd" | "out" | "err" }[]>([
-    { text: "Professional shell. Type help.", kind: "out" },
-  ]);
+  const state = useRef<TermState>({ cwd: saved?.cwd ?? [] });
+  const linesRef = useRef<ShellLine[]>(saved?.lines?.length ? saved.lines : [{ text: "Professional shell. Type help.", kind: "out" }]);
+  const [lines, setLines] = useState<ShellLine[]>(linesRef.current);
   const [hint, setHint] = useState("");
 
   useEffect(() => {
@@ -246,8 +271,37 @@ function Command({ onClose }: { onClose: () => void }) {
     if (node) node.scrollTop = node.scrollHeight;
   }, [lines]);
 
-  const push = (items: { text: string; kind: "cmd" | "out" | "err" }[]) => {
-    setLines((current) => [...current, ...items].slice(-200));
+  useEffect(() => {
+    const root = dialog.current;
+    if (!root) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = [...root.querySelectorAll<HTMLElement>("button, input, a[href]")].filter((node) => !node.hasAttribute("disabled"));
+      if (focusable.length < 2) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (active === input.current && !event.shiftKey) return;
+      if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    root.addEventListener("keydown", onKey);
+    return () => root.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const persist = (nextLines: ShellLine[]) => {
+    sessionStorage.setItem(SHELL_KEY, JSON.stringify({ history: history.current, cwd: state.current.cwd, lines: nextLines }));
   };
 
   const run = (raw: string) => {
@@ -260,19 +314,22 @@ function Command({ onClose }: { onClose: () => void }) {
     setHint("");
     const result = exec(state.current, text, history.current);
     state.current = result.state;
-    if (result.clear) {
-      setLines([]);
-      return;
-    }
-    push([
-      { text: `${typedAt} ${text}`, kind: "cmd" },
-      ...result.output.map((line) => ({
-        text: line,
-        kind: /^(cd|cat|ls|tree|find|grep|open): /.test(line) || line.includes("command not found") ? ("err" as const) : ("out" as const),
-      })),
-    ]);
+    const next = result.clear
+      ? []
+      : [
+          ...linesRef.current,
+          { text: `${typedAt} ${text}`, kind: "cmd" as const },
+          ...result.output.map((line) => ({
+            text: line,
+            kind: /^(cd|cat|ls|tree|find|grep|open|whoami|skills): /.test(line) || line.includes("command not found") ? ("err" as const) : ("out" as const),
+          })),
+        ].slice(-200);
+    linesRef.current = next;
+    persist(next);
+    setLines(next);
     if (result.open) {
-      void navigate({ to: result.open });
+      if (result.open.endsWith(".pdf")) window.location.assign(result.open);
+      else void navigate({ to: result.open });
       onClose();
     }
   };
@@ -287,9 +344,15 @@ function Command({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-4" role="dialog" aria-label="Command terminal">
+    <div
+      ref={dialog}
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-navy p-3 shadow-2xl sm:p-4 lg:inset-y-0 lg:left-auto lg:right-0 lg:w-[28rem] lg:border-l lg:border-t-0"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Professional shell"
+    >
       <form
-        className="card mx-auto max-w-3xl p-3 sm:p-4"
+        className="card mx-auto flex max-h-[54vh] flex-col p-3 sm:p-4 lg:h-full lg:max-h-none"
         onSubmit={(event) => {
           event.preventDefault();
           const value = input.current?.value ?? "";
@@ -303,10 +366,19 @@ function Command({ onClose }: { onClose: () => void }) {
             Close
           </button>
         </div>
-        <div ref={scroller} className="max-h-[46vh] space-y-1 overflow-auto font-mono text-sm" aria-live="polite">
+        <div ref={scroller} className="min-h-24 flex-1 space-y-1 overflow-auto font-mono text-sm" aria-live="polite">
           {lines.map((line, index) => (
-            <p key={`${index}-${line.text.slice(0, 24)}`} className={line.kind === "cmd" ? "text-signal" : line.kind === "err" ? "text-crimson-text" : "whitespace-pre-wrap break-words text-ink"}>
-              {line.text}
+            <p
+              key={`${index}-${line.kind}`}
+              className={
+                line.kind === "cmd"
+                  ? "min-h-5 whitespace-pre-wrap break-words text-signal"
+                  : line.kind === "err"
+                    ? "min-h-5 whitespace-pre-wrap break-words text-crimson-text"
+                    : "min-h-5 whitespace-pre-wrap break-words text-ink"
+              }
+            >
+              {line.text === "" ? "\u00a0" : line.text}
             </p>
           ))}
         </div>
@@ -322,12 +394,16 @@ function Command({ onClose }: { onClose: () => void }) {
             spellCheck={false}
             onChange={() => setHint("")}
             onKeyDown={(event) => {
-              if (event.key === "Tab") {
-                event.preventDefault();
+              if (event.key === "Tab" && !event.shiftKey) {
                 const value = input.current?.value ?? "";
                 const next = suggest(state.current.cwd, value);
-                if (input.current) input.current.value = next.next;
-                setHint(next.options.length > 1 ? next.options.join("  ") : "");
+                const canComplete = next.next !== value;
+                if (canComplete || next.options.length > 1) {
+                  event.preventDefault();
+                  if (canComplete && input.current) input.current.value = next.next;
+                  setHint(next.options.length > 1 ? next.options.join("  ") : "");
+                  return;
+                }
               }
               if (event.key === "ArrowUp") {
                 event.preventDefault();

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { AWARDS, CONTACT, CORE_STACK, LAB_CHIPS, LINKS, SKILL_FILTERS, SKILL_GROUPS, skillTone } from "@/data/resume";
 import { Shell } from "@/components/shell";
 
@@ -11,14 +11,14 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "6-year U.S. Marine Corps veteran starting a Cybersecurity degree at Golden Gate University in January 2027. Entry-level pentesting, SOC analyst, and apprentice web and app roles. Nashville or remote.",
+          "6+ years as a U.S. Marine Corps veteran starting a Cybersecurity degree at Golden Gate University in January 2027. Entry-level pentesting, SOC analyst, and apprentice web and app roles. Nashville or remote.",
       },
     ],
   }),
 });
 
 const PROOF = [
-  "Daily hands-on practice on TryHackMe and a home lab",
+  "Ongoing lab work on TryHackMe, after Pre Security, and on a home lab",
   "Built and shipped this live resume site",
   "6+ years of Marine Corps execution under pressure",
   "Available in Nashville / Middle TN or remote",
@@ -47,9 +47,9 @@ function HomePage() {
               {skill}
             </span>
           ))}
-          <Link className="inline-flex min-h-11 items-center font-mono text-sm text-signal underline" to="/" hash="skills">
+          <a className="inline-flex min-h-11 items-center font-mono text-sm text-signal underline" href="/#skills">
             Full breakdown
-          </Link>
+          </a>
         </div>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
           {PROOF.map((item) => (
@@ -72,10 +72,10 @@ function HomePage() {
           <a className="btn btn-ghost" href={LINKS[1].href} target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
-          <Link className="btn btn-ghost" to="/" hash="work">
+          <a className="btn btn-ghost" href="/labs">
             <span className="sm:hidden">Labs</span>
             <span className="hidden sm:inline">Technical work and labs</span>
-          </Link>
+          </a>
         </div>
       </section>
 
@@ -90,7 +90,7 @@ function HomePage() {
             <ul className="mt-3 space-y-2 text-sm sm:text-base">
               <li>Day 1: documentation, SOP discipline, and calm incident reporting.</li>
               <li>Lab work: recon, scanning, packet capture, memory analysis, and file carving.</li>
-              <li>Active focus: TryHackMe and a home lab, every day.</li>
+              <li>Active lab work on TryHackMe, after Pre Security, and on a home lab.</li>
             </ul>
           </article>
           <article className="card card-lift p-4 sm:p-5">
@@ -127,22 +127,17 @@ function HomePage() {
                 </li>
               ))}
             </ul>
-            <Link className="mt-3 inline-flex min-h-11 items-center text-signal underline" to="/labs">
+            <a className="mt-3 inline-flex min-h-11 items-center text-signal underline" href="/labs">
               Lab notes
-            </Link>
+            </a>
           </article>
           <article className="card card-lift p-4 sm:p-5">
-            <p className="font-mono text-xs text-signal">Daily</p>
+            <p className="font-mono text-xs text-signal">Ongoing</p>
             <h3 className="mt-2 text-xl font-semibold">TryHackMe and home lab</h3>
-            <p className="mt-2">Pre Security completed September 2026. Home lab practice is ongoing. No public write-up yet.</p>
+            <p className="mt-2">Pre Security completed September 2026. Lab work on TryHackMe and the home lab is ongoing.</p>
             <a className="mt-3 inline-flex min-h-11 items-center text-signal underline" href={LINKS[2].href} target="_blank" rel="noopener noreferrer">
               TryHackMe profile
             </a>
-          </article>
-          <article className="card p-4 sm:p-5">
-            <p className="font-mono text-xs text-muted">Open slots</p>
-            <h3 className="mt-2 text-xl font-semibold">Next write-up and repo</h3>
-            <p className="mt-2">Reserved for future lab write-ups and GitHub repos. Nothing invented here.</p>
           </article>
         </div>
       </section>
@@ -192,7 +187,7 @@ function HomePage() {
           ))}
         </ul>
         <p className="mt-4 max-w-3xl text-muted">
-          After the Corps: armed security officer, Archangel Protective Services, Nashville, May 2025 to Jun 2026. Site coverage, incident response, and the written report after.
+          After the Corps: Patrol Operations Lieutenant, Archangel Protective Services, Nashville, May 2025 to Jun 2026. Site coverage, incident response, and the written report after.
         </p>
       </section>
     </Shell>

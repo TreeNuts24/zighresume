@@ -14,7 +14,7 @@ export const Route = createFileRoute("/experience")({
       {
         name: "description",
         content:
-          "Patrol operations at Archangel Protective Services, Marine Corps service as an infantry mortarman, and gymnastics coaching.",
+          "Patrol Operations Lieutenant at Archangel Protective Services, Marine Corps service as an infantry mortarman, and gymnastics coaching.",
       },
     ],
   }),

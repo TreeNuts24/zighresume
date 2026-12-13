@@ -1,8 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { C as require_jsx_runtime, S as useRouter, X as require_react, _ as lazyRouteComponent, b as Link, d as Scripts, f as HeadContent, g as Outlet, h as createRouter, p as useRouterState, q as redirect, v as createFileRoute, x as useNavigate, y as createRootRoute } from "../_libs/@tanstack/react-router+[...].mjs";
+import { K as redirect, S as require_jsx_runtime, Y as require_react, _ as createFileRoute, b as useNavigate, d as Scripts, f as HeadContent, g as lazyRouteComponent, h as Outlet, m as createRouter, v as createRootRoute, x as useRouter, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as TriangleAlert } from "../_libs/lucide-react.mjs";
 import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-B4lxd-Ax.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-BbPQaygC.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -340,36 +340,50 @@ function PreviewHostBridge() {
 	}, [router]);
 	return null;
 }
-var JUMPS = [
+var PAGES = [
 	{
-		hash: "skills",
-		label: "Skills"
+		to: "/",
+		label: "Home",
+		slug: "home"
 	},
 	{
-		hash: "work",
-		label: "Work"
+		to: "/about",
+		label: "About",
+		slug: "about"
 	},
 	{
-		hash: "fit",
-		label: "Fit"
+		to: "/experience",
+		label: "Experience",
+		slug: "experience"
 	},
 	{
-		hash: "education",
-		label: "Path"
+		to: "/certifications",
+		label: "Certifications",
+		slug: "certifications"
 	},
 	{
-		hash: "service",
-		label: "Service"
+		to: "/labs",
+		label: "Labs",
+		slug: "labs"
 	},
 	{
-		hash: "contact",
-		label: "Contact"
+		to: "/skills",
+		label: "Skills",
+		slug: "skills"
+	},
+	{
+		to: "/education",
+		label: "Education",
+		slug: "education"
+	},
+	{
+		to: "/contact",
+		label: "Contact",
+		slug: "contact"
 	}
 ];
 var CONTACT$1 = {
 	email: "zghaykub@gmail.com",
-	phone: "(615) 753-2018",
-	phoneHref: "tel:+16157532018",
 	resume: "/resume.pdf"
 };
 var AWARDS$1 = [
@@ -417,7 +431,7 @@ var SERVICE = [
 ];
 var JOBS = [
 	{
-		role: "Armed Security Officer",
+		role: "Patrol Operations Lieutenant",
 		org: "Archangel Protective Services, Nashville, TN",
 		when: "May 2025 to Jun 2026",
 		tags: ["Security", "Leadership"],
@@ -481,7 +495,7 @@ var CERT_GROUPS = [
 var LABS = [
 	{
 		title: "Network reconnaissance",
-		body: "Nmap scan of a Metasploitable2 target, a wireless scan with airodump-ng, and a Google dork search exercise. Done in an isolated lab on intentionally vulnerable machines."
+		body: "Nmap scan of a Metasploitable2 target and a Google dork search exercise, both on intentionally vulnerable machines in an isolated lab. Wireless scan with airodump-ng against an isolated, authorized test access point."
 	},
 	{
 		title: "Vulnerability assessment",
@@ -581,7 +595,6 @@ var SKILL_GROUPS = [
 			"Log analysis",
 			"Incident response",
 			"IOCs",
-			"Threat detection",
 			"SIEM concepts",
 			"MITRE ATT&CK",
 			"CIA triad",
@@ -599,7 +612,9 @@ var SKILL_GROUPS = [
 			"VLANs",
 			"Routing",
 			"DNS, DHCP, HTTP(S)",
-			"Secure protocols",
+			"SSH",
+			"TLS/HTTPS",
+			"DNSSEC",
 			"Cisco Packet Tracer",
 			"Kali Linux",
 			"Ubuntu Server",
@@ -632,7 +647,7 @@ var SKILL_GROUPS = [
 	{
 		id: "ops",
 		label: "Operational execution and documentation",
-		proof: "NCSA evidence report. Incident reports in armed security work. Six years of Marine Corps accountability.",
+		proof: "NCSA evidence report. Incident reports in armed security work. 6+ years of Marine Corps accountability.",
 		items: [
 			"Documentation",
 			"SOP adherence",
@@ -663,7 +678,7 @@ var METHOD = `How I approach a problem, a lab, or a target
 Lab example, NexGenT NCSA, September 2026
 Recon, an OpenVAS assessment, an isolated exploit lab, hash cracking, a wireless scan.
 Packet-capture, memory-dump, and file-carving work, then a written evidence report.
-Targets were intentionally vulnerable machines in an isolated lab.`;
+Targets were intentionally vulnerable machines in an isolated lab. The wireless scan used an isolated, authorized test access point.`;
 var DEV = `Why web and app work is on my list
 I am learning how systems are built because that is part of learning how they break.
 I shipped this resume site. That is apprentice work, not prior agency experience.
@@ -680,7 +695,7 @@ You found the hidden file.
 I write the scope down, I verify the result, and I keep the report clean.
 If that is the junior you want on a team, email zghaykub@gmail.com and take 10 minutes.`;
 var ABOUT = `Zigh Rountree-Custer
-6-year U.S. Marine Corps veteran. Infantry mortarman, March 2018 to July 2024. Honorable discharge.
+6+ years as a U.S. Marine Corps veteran. Infantry mortarman, March 2018 to July 2024. Honorable discharge.
 Starting a Cybersecurity degree at Golden Gate University in January 2027. Starting, not finished.
 Primary target: entry-level penetration testing and SOC analyst roles.
 Secondary: entry-level web and app development. Active learning, not prior agency work.
@@ -691,14 +706,14 @@ NCSA labs: recon scans, an OpenVAS assessment, an isolated exploit lab, hash cra
 Juice Shop tested with Burp and ZAP. Lab targets only.
 
 SOC, defensive, and monitoring
-Wireshark, Volatility 3, foremost, alert triage, log analysis, incident response, IOCs, threat detection.
+Wireshark, Volatility 3, foremost, alert triage, log analysis, incident response, IOCs.
 SIEM concepts, MITRE ATT&CK, CIA triad, and security controls are study-level. Not a finished detection lab.
 Packet-capture, memory-dump, and file-carving labs, plus a written evidence report.
 
 Scripting used on those labs
 Basic Python, a Python port scanner, cryptography labs, and VeraCrypt in the home lab.`;
 var NETWORK = `Networking and operating systems
-TCP/IP, OSI model, subnetting, VLANs, routing, DNS, DHCP, HTTP(S), secure protocols, Cisco Packet Tracer.
+TCP/IP, OSI model, subnetting, VLANs, routing, DNS, DHCP, HTTP(S), SSH, TLS/HTTPS, DNSSEC, Cisco Packet Tracer.
 Kali Linux, Ubuntu Server, Windows 11, the Linux command line, and VirtualBox.
 NexGenT Full Stack Network Associate, September 2026.
 Home lab: Kali, Ubuntu Server, and Windows guests in VirtualBox.`;
@@ -709,10 +724,10 @@ I build pages so I can see how a site is put together, and how a sloppy one fail
 var OPS = `Operational execution and documentation
 Documentation, SOP adherence, incident reports, troubleshooting under pressure, team leadership, reliability.
 NCSA evidence report.
-Armed security officer, Archangel Protective Services, Nashville, May 2025 to June 2026: site coverage, incident response, and the written report after.
-Six years of Marine Corps accountability. Two overseas deployments.`;
+Patrol Operations Lieutenant, Archangel Protective Services, Nashville, May 2025 to June 2026: site coverage, incident response, and the written report after.
+6+ years of Marine Corps accountability. Two overseas deployments.`;
 var LAB_FOCUS = `Hands-on focus
-TryHackMe Pre Security, completed September 2026. Daily practice is ongoing. No public write-up yet.
+TryHackMe Pre Security, completed September 2026. Lab work on TryHackMe and the home lab is ongoing. No public write-up yet.
 Home lab on VirtualBox: Kali Linux, Ubuntu Server, and Windows guests.
 Tools in rotation: Nmap, OpenVAS, Wireshark, Burp Suite, OWASP ZAP, hashcat, VeraCrypt, OWASP Juice Shop.`;
 var LAB_METHOD = `Lab method
@@ -770,13 +785,6 @@ function dir(name, kids) {
 		kids
 	};
 }
-var HIDDEN_NOTES = [
-	file("why-hire-me", WHY),
-	file("methodology", METHOD),
-	file("dev-angle", DEV),
-	file("career-roadmap", ROADMAP),
-	file("flag.txt", FLAG)
-];
 var ROOT = dir("", [
 	file("about.txt", ABOUT),
 	file("education.txt", EDUCATION),
@@ -793,7 +801,6 @@ var ROOT = dir("", [
 		file("track.txt", LAB_TRACK)
 	]),
 	dir("military", [file("execution.txt", EXECUTION), file("awards.txt", AWARDS)]),
-	dir(".hidden", HIDDEN_NOTES),
 	file(".why-hire-me", WHY),
 	file(".methodology", METHOD),
 	file(".dev-angle", DEV),
@@ -817,16 +824,20 @@ var COMMANDS = [
 	"clear",
 	"open"
 ];
-var PAGES = [
-	"home",
-	"about",
-	"experience",
-	"certifications",
-	"labs",
-	"skills",
-	"education",
-	"contact"
-];
+var OPEN_PAGES = {
+	home: "/",
+	about: "/about",
+	experience: "/experience",
+	certifications: "/certifications",
+	labs: "/labs",
+	skills: "/skills",
+	education: "/education",
+	contact: "/contact",
+	links: "/links",
+	projects: "/projects",
+	resume: "/resume.pdf"
+};
+var PAGE_NAMES = Object.keys(OPEN_PAGES);
 function formatCwd(cwd) {
 	return cwd.length ? `~/${cwd.join("/")}` : "~";
 }
@@ -880,10 +891,6 @@ function entry(node, long) {
 	const slash = node.kind === "dir" ? "/" : "";
 	if (!long) return `${node.name}${slash}`;
 	return `${node.kind === "dir" ? "drwxr-xr-x" : "-rw-r--r--"}  ${node.name}${slash}`;
-}
-function listDir(node, all, long) {
-	const kids = visibleKids(node, all);
-	return (all ? [long ? "drwxr-xr-x  ." : ".", long ? "drwxr-xr-x  .." : ".."] : []).concat(kids.map((kid) => entry(kid, long)));
 }
 function walk(node, path, all, visit) {
 	for (const kid of visibleKids(node, all)) {
@@ -942,17 +949,88 @@ function tokenize(input) {
 	if (current) tokens.push(current);
 	return tokens;
 }
-function flags(args) {
-	const set = /* @__PURE__ */ new Set();
+function parseFlags(cmd, args, short, long) {
+	const flags = /* @__PURE__ */ new Set();
 	const rest = [];
-	for (const arg of args) if (arg.startsWith("-") && arg.length > 1) {
-		if (arg.startsWith("--")) set.add(arg);
-		else for (const char of arg.slice(1)) set.add(char);
-	} else rest.push(arg);
+	const allowedShort = new Set(short.split(""));
+	const allowedLong = new Set(long);
+	for (const arg of args) {
+		if (arg === "--") continue;
+		if (arg.startsWith("--")) {
+			if (!allowedLong.has(arg)) return {
+				ok: false,
+				error: `${cmd}: unknown option -- ${arg}`
+			};
+			flags.add(arg);
+			continue;
+		}
+		if (arg.startsWith("-") && arg.length > 1) {
+			for (const char of arg.slice(1)) {
+				if (!allowedShort.has(char)) return {
+					ok: false,
+					error: `${cmd}: unknown option -- -${char}`
+				};
+				flags.add(char);
+			}
+			continue;
+		}
+		rest.push(arg);
+	}
 	return {
-		set,
+		ok: true,
+		flags,
 		rest
 	};
+}
+function bytesOf(node) {
+	return node.kind === "dir" ? 4096 : node.body.length;
+}
+function humanSize(bytes) {
+	if (bytes < 1024) return String(bytes);
+	return `${(bytes / 1024).toFixed(1)}K`;
+}
+function longEntry(name, node, human) {
+	const directory = name === "." || name === ".." || node?.kind === "dir";
+	const mode = directory ? "drwxr-xr-x" : "-rw-r--r--";
+	const size = node ? bytesOf(node) : 4096;
+	return `${mode}  zigh  ${human ? humanSize(size).padStart(6) : String(size).padStart(6)}  Dec 12 2026  ${name}${directory && name !== "." && name !== ".." ? "/" : ""}`;
+}
+function listDir(node, mode, long, human) {
+	const kids = visibleKids(node, mode !== "plain");
+	const lines = [];
+	if (mode === "all" || long) {
+		lines.push(long ? longEntry(".", node, human) : ".");
+		lines.push(long ? longEntry("..", null, human) : "..");
+	}
+	for (const kid of kids) {
+		if (mode === "almost" && (kid.name === "." || kid.name === "..")) continue;
+		lines.push(long ? longEntry(kid.name, kid, human) : entry(kid, false));
+	}
+	return lines;
+}
+function globMatch(name, pattern) {
+	const source = pattern.replace(/[.+^${}()|[\]\\]/g, "\\$&").replaceAll("*", ".*").replaceAll("?", ".");
+	return new RegExp(`^${source}$`).test(name);
+}
+function collect(node, base) {
+	const rows = [];
+	const visit = (dir, path) => {
+		for (const kid of [...dir.kids].sort((a, b) => a.name.localeCompare(b.name))) {
+			const next = [...path, kid.name];
+			rows.push({
+				path: next,
+				node: kid
+			});
+			if (kid.kind === "dir") visit(kid, next);
+		}
+	};
+	visit(node, base);
+	return rows;
+}
+function showPath(base, full, fromRoot) {
+	if (fromRoot) return `/${full.join("/")}`;
+	if (base.length === 0) return `./${full.join("/")}`;
+	return full.join("/");
 }
 function exec(state, raw, history = []) {
 	const tokens = tokenize(raw);
@@ -970,21 +1048,23 @@ function exec(state, raw, history = []) {
 	if (cmd === "help") return {
 		state,
 		output: [
-			"help                 command list",
-			"whoami [--verbose]   short professional snapshot",
-			"skills [--deep]      skill files, or the full text",
-			"resume               one-screen summary",
-			"contact              email, GitHub, availability",
-			"ls [-a|-la] [path]   list a directory",
-			"cd [path]            change directory",
-			"pwd                  print working directory",
-			"cat <file>           read a file",
-			"tree [-a]            show folders and files",
-			"find <keyword>       search names and text, including hidden files",
-			"grep <keyword>       search file text, including hidden files",
-			"history              commands you have run",
-			"clear                clear the screen",
-			"open <page>          open a page on this site",
+			"help                     command list",
+			"whoami [--verbose]       short professional snapshot",
+			"skills [--deep]          skill files, or the full text",
+			"resume                   one-screen summary",
+			"contact                  email, GitHub, availability",
+			"ls [-l|-al|-lah|-A|--all] [path]",
+			"cd [path]                change directory",
+			"pwd                      print working directory",
+			"cat <file> [file...]     read one or more files",
+			"tree [-a]                show folders and files",
+			"find <keyword>           search names and text, including hidden files",
+			"find . | find / | find <path> -name <pattern>",
+			"grep [-i|-r] <keyword>   search file text, including hidden files",
+			"history                  commands you have run",
+			"clear                    clear the screen",
+			"open <page>              home, about, experience, certifications, labs,",
+			"                         skills, education, contact, links, projects, resume",
 			"Tip: curious reviewers try `ls -la`, `find`, or `grep`."
 		]
 	};
@@ -993,17 +1073,26 @@ function exec(state, raw, history = []) {
 		output: [formatCwd(state.cwd)]
 	};
 	if (cmd === "whoami") {
-		if (!(args.includes("--verbose") || args.includes("-v"))) return {
+		const parsed = parseFlags(cmd, args, "v", ["--verbose"]);
+		if (!parsed.ok) return {
 			state,
-			output: [
-				"Zigh Rountree-Custer. 6-year U.S. Marine Corps veteran.",
-				"Starting a Cybersecurity degree at Golden Gate University in January 2027.",
-				"Entry-level pentesting and SOC. Apprentice web and app work."
-			]
+			output: [parsed.error]
+		};
+		if (parsed.rest.length) return {
+			state,
+			output: ["whoami: extra operand"]
+		};
+		if (parsed.flags.has("v") || parsed.flags.has("--verbose")) return {
+			state,
+			output: ABOUT.split("\n")
 		};
 		return {
 			state,
-			output: ABOUT.split("\n")
+			output: [
+				"Zigh Rountree-Custer. 6+ years as a U.S. Marine Corps veteran.",
+				"Starting a Cybersecurity degree at Golden Gate University in January 2027.",
+				"Entry-level pentesting and SOC. Apprentice web and app work."
+			]
 		};
 	}
 	if (cmd === "contact") return {
@@ -1014,7 +1103,7 @@ function exec(state, raw, history = []) {
 		state,
 		output: [
 			"Zigh Rountree-Custer",
-			"6-year U.S. Marine Corps veteran. Infantry mortarman, 2018 to 2024. Honorable discharge.",
+			"6+ years as a U.S. Marine Corps veteran. Infantry mortarman, 2018 to 2024. Honorable discharge.",
 			"Starting a Cybersecurity degree at Golden Gate University in January 2027.",
 			"Primary: entry-level penetration testing and SOC analyst.",
 			"Secondary: entry-level web and app development. Active learning, not prior agency work.",
@@ -1023,7 +1112,12 @@ function exec(state, raw, history = []) {
 		]
 	};
 	if (cmd === "skills") {
-		if (args.includes("--deep")) return {
+		const parsed = parseFlags(cmd, args, "", ["--deep"]);
+		if (!parsed.ok) return {
+			state,
+			output: [parsed.error]
+		};
+		if (parsed.flags.has("--deep")) return {
 			state,
 			output: [
 				"# skills/cybersecurity.txt",
@@ -1051,7 +1145,12 @@ function exec(state, raw, history = []) {
 		};
 	}
 	if (cmd === "cd") {
-		const target = args[0] ?? "~";
+		const parsed = parseFlags(cmd, args, "", []);
+		if (!parsed.ok) return {
+			state,
+			output: [parsed.error]
+		};
+		const target = parsed.rest[0] ?? "~";
 		const found = resolve(state.cwd, target);
 		if (!found.ok) return {
 			state,
@@ -1067,10 +1166,17 @@ function exec(state, raw, history = []) {
 		};
 	}
 	if (cmd === "ls") {
-		const { set, rest } = flags(args);
-		const all = set.has("a");
-		const long = set.has("l");
-		const target = rest[0] ?? ".";
+		const parsed = parseFlags(cmd, args, "alAh", ["--all"]);
+		if (!parsed.ok) return {
+			state,
+			output: [parsed.error]
+		};
+		const all = parsed.flags.has("a") || parsed.flags.has("--all");
+		const almost = parsed.flags.has("A") && !all;
+		const long = parsed.flags.has("l");
+		const human = parsed.flags.has("h");
+		const mode = all ? "all" : almost ? "almost" : "plain";
+		const target = parsed.rest[0] ?? ".";
 		const found = resolve(state.cwd, target);
 		if (!found.ok) return {
 			state,
@@ -1078,36 +1184,49 @@ function exec(state, raw, history = []) {
 		};
 		if (found.node.kind === "file") return {
 			state,
-			output: [entry(found.node, long)]
+			output: [long ? longEntry(found.node.name, found.node, human) : found.node.name]
 		};
-		const lines = listDir(found.node, all, long);
 		return {
 			state,
-			output: lines.length ? lines : ["(empty)"]
+			output: listDir(found.node, mode, long, human)
 		};
 	}
 	if (cmd === "cat") {
-		if (!args[0]) return {
+		const parsed = parseFlags(cmd, args, "", []);
+		if (!parsed.ok) return {
+			state,
+			output: [parsed.error]
+		};
+		if (!parsed.rest.length) return {
 			state,
 			output: ["cat: missing file"]
 		};
-		const found = resolve(state.cwd, args[0]);
-		if (!found.ok) return {
-			state,
-			output: [`cat: ${found.error}`]
-		};
-		if (found.node.kind !== "file") return {
-			state,
-			output: [`cat: ${args[0]}: is a directory`]
-		};
+		const output = [];
+		for (const name of parsed.rest) {
+			const found = resolve(state.cwd, name);
+			if (!found.ok) {
+				output.push(`cat: ${found.error}`);
+				continue;
+			}
+			if (found.node.kind !== "file") {
+				output.push(`cat: ${name}: is a directory`);
+				continue;
+			}
+			if (output.length) output.push("");
+			output.push(...found.node.body.split("\n"));
+		}
 		return {
 			state,
-			output: found.node.body.split("\n")
+			output
 		};
 	}
 	if (cmd === "tree") {
-		const { set, rest } = flags(args);
-		const found = resolve(state.cwd, rest[0] ?? ".");
+		const parsed = parseFlags(cmd, args, "a", ["--all"]);
+		if (!parsed.ok) return {
+			state,
+			output: [parsed.error]
+		};
+		const found = resolve(state.cwd, parsed.rest[0] ?? ".");
 		if (!found.ok) return {
 			state,
 			output: [`tree: ${found.error}`]
@@ -1118,19 +1237,94 @@ function exec(state, raw, history = []) {
 		};
 		return {
 			state,
-			output: [`${found.path.length ? found.path[found.path.length - 1] : "."}`, ...treeLines(found.node, "", set.has("a"))]
+			output: [found.path.length ? found.path[found.path.length - 1] : ".", ...treeLines(found.node, "", parsed.flags.has("a") || parsed.flags.has("--all"))]
 		};
 	}
-	if (cmd === "find" || cmd === "grep") {
-		const keyword = args.filter((arg) => !arg.startsWith("-")).join(" ");
+	if (cmd === "grep") {
+		const parsed = parseFlags(cmd, args, "ir", []);
+		if (!parsed.ok) return {
+			state,
+			output: [parsed.error]
+		};
+		const keyword = parsed.rest.join(" ");
 		if (!keyword) return {
 			state,
-			output: [`${cmd}: give a keyword. Example: ${cmd} pentest`]
+			output: ["grep: give a keyword. Example: grep pentest"]
 		};
-		const hits = search(keyword).filter((hit) => cmd === "find" || hit.includes(": "));
+		const hits = search(keyword).filter((hit) => hit.includes(": "));
 		if (!hits.length) return {
 			state,
-			output: [`${cmd}: no matches for ${keyword}`]
+			output: [`grep: no matches for ${keyword}`]
+		};
+		return {
+			state,
+			output: hits
+		};
+	}
+	if (cmd === "find") {
+		let pathArg = "";
+		let namePattern = "";
+		const words = [];
+		for (let index = 0; index < args.length; index += 1) {
+			const arg = args[index];
+			if (arg === "-name") {
+				const pattern = args[index + 1];
+				if (!pattern) return {
+					state,
+					output: ["find: missing argument to -name"]
+				};
+				namePattern = pattern;
+				index += 1;
+				continue;
+			}
+			if (arg.startsWith("-")) return {
+				state,
+				output: [`find: unknown option -- ${arg}`]
+			};
+			words.push(arg);
+		}
+		if (namePattern || words.length === 1 && (words[0] === "." || words[0] === "/" || words[0] === "~" || resolve(state.cwd, words[0]).ok)) {
+			pathArg = words[0] ?? ".";
+			if (words.length > 1) return {
+				state,
+				output: ["find: extra operand"]
+			};
+			const found = resolve(state.cwd, pathArg === "/" ? "/" : pathArg);
+			if (!found.ok) return {
+				state,
+				output: [`find: ${found.error}`]
+			};
+			if (found.node.kind === "file") {
+				const shown = pathArg.startsWith("/") || pathArg === "/" ? `/${found.path.join("/")}` : pathArg;
+				if (namePattern && !globMatch(found.node.name, namePattern)) return {
+					state,
+					output: ["find: no matches"]
+				};
+				return {
+					state,
+					output: [shown]
+				};
+			}
+			const fromRoot = pathArg === "/";
+			const rows = collect(found.node, found.path).filter((row) => !namePattern || globMatch(row.path[row.path.length - 1] ?? "", namePattern));
+			if (!rows.length) return {
+				state,
+				output: ["find: no matches"]
+			};
+			return {
+				state,
+				output: rows.map((row) => showPath(found.path, row.path, fromRoot))
+			};
+		}
+		const keyword = words.join(" ");
+		if (!keyword) return {
+			state,
+			output: ["find: give a path or keyword. Example: find . or find pentest"]
+		};
+		const hits = search(keyword);
+		if (!hits.length) return {
+			state,
+			output: [`find: no matches for ${keyword}`]
 		};
 		return {
 			state,
@@ -1139,15 +1333,15 @@ function exec(state, raw, history = []) {
 	}
 	if (cmd === "open") {
 		const name = (args[0] ?? "").toLowerCase();
-		const match = PAGES.find((page) => page === name);
-		if (!match) return {
+		const target = OPEN_PAGES[name];
+		if (!target) return {
 			state,
-			output: [`open: unknown page. Try: ${PAGES.join(", ")}`]
+			output: [`open: unknown page. Try: ${PAGE_NAMES.join(", ")}`]
 		};
 		return {
 			state,
-			output: [`Opening ${match}.`],
-			open: match === "home" ? "/" : `/${match}`
+			output: [`Opening ${name}.`],
+			open: target
 		};
 	}
 	if (cmd === "history") return {
@@ -1195,7 +1389,7 @@ function suggest(cwd, buffer) {
 		};
 	}
 	if (command === "open") {
-		const options = PAGES.filter((page) => page.startsWith(partial.toLowerCase()));
+		const options = PAGE_NAMES.filter((page) => page.startsWith(partial.toLowerCase()));
 		if (options.length === 1) return {
 			next: swapLast(buffer, options[0]),
 			options
@@ -1242,12 +1436,16 @@ function flagsFor(command) {
 	if (command === "ls") return [
 		"-a",
 		"-l",
-		"-la",
-		"-al"
+		"-al",
+		"-lah",
+		"-A",
+		"--all"
 	];
 	if (command === "tree") return ["-a"];
 	if (command === "whoami") return ["--verbose"];
 	if (command === "skills") return ["--deep"];
+	if (command === "grep") return ["-i", "-r"];
+	if (command === "find") return ["-name"];
 	return [];
 }
 function sharedStart(values) {
@@ -1296,8 +1494,19 @@ function Shell({ page, children }) {
 		window.addEventListener("keydown", onKey);
 		return () => window.removeEventListener("keydown", onKey);
 	}, []);
+	const pageRef = (0, import_react.useRef)(null);
+	(0, import_react.useEffect)(() => {
+		const root = pageRef.current;
+		if (!root) return;
+		for (const child of root.children) {
+			if (child.getAttribute("role") === "dialog") continue;
+			if (command) child.setAttribute("inert", "");
+			else child.removeAttribute("inert");
+		}
+	}, [command]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "relative min-h-screen text-ink",
+		ref: pageRef,
+		className: `relative min-h-screen text-ink ${command ? "pb-[58vh] lg:pb-0 lg:pr-[28rem]" : ""}`,
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 				className: "skip",
@@ -1345,28 +1554,27 @@ function Progress() {
 	});
 }
 function Header({ menu, setMenu, onCommand }) {
-	const path = useRouterState({ select: (state) => state.location.pathname });
-	const hash = useRouterState({ select: (state) => state.location.hash });
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
 		className: "sticky top-0 z-40 border-b border-line bg-navy/90 backdrop-blur-md",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6",
+			className: "mx-auto flex h-14 w-full max-w-[1440px] items-center gap-2 px-3 sm:px-4",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-					to: "/",
-					className: "truncate text-sm font-semibold text-ink",
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+					href: "/",
+					className: "shrink-0 truncate text-sm font-semibold text-ink",
 					children: "Zigh Rountree-Custer"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
-					"aria-label": "Sections",
-					className: "hidden items-center gap-1 lg:flex",
-					children: JUMPS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-						to: "/",
-						hash: item.hash,
-						className: `nav-link inline-flex h-11 items-center px-2 font-mono text-sm ${path === "/" && hash === item.hash ? "text-signal" : "text-muted"}`,
-						"aria-current": path === "/" && hash === item.hash ? "page" : void 0,
+					"aria-label": "Pages",
+					className: "hidden flex-1 items-center justify-end xl:flex",
+					children: PAGES.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+						to: item.to,
+						activeOptions: { exact: true },
+						activeProps: { className: "active text-signal" },
+						inactiveProps: { className: "text-muted" },
+						className: "nav-link inline-flex h-11 shrink-0 items-center whitespace-nowrap px-1.5 font-mono text-[11px] tracking-tight",
 						children: item.label
-					}, item.hash))
+					}, item.slug))
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-2",
@@ -1377,7 +1585,7 @@ function Header({ menu, setMenu, onCommand }) {
 						children: ">_"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
-						className: "inline-flex h-11 items-center rounded-lg border border-line px-3 font-mono text-sm text-signal lg:hidden",
+						className: "inline-flex h-11 items-center rounded-lg border border-line px-3 font-mono text-sm text-signal xl:hidden",
 						"aria-expanded": menu,
 						"aria-controls": "nav-drawer",
 						onClick: () => setMenu(!menu),
@@ -1389,15 +1597,16 @@ function Header({ menu, setMenu, onCommand }) {
 	}), menu ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
 		id: "nav-drawer",
 		"aria-label": "Pages",
-		className: "fixed inset-x-0 top-14 bottom-0 z-50 flex flex-col gap-1 overflow-auto bg-navy px-4 py-4 lg:hidden",
-		children: JUMPS.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-			to: "/",
-			hash: item.hash,
-			className: `nav-link flex min-h-11 items-center rounded-xl px-3 font-mono text-lg ${path === "/" && hash === item.hash ? "text-signal" : "text-ink"}`,
-			"aria-current": path === "/" && hash === item.hash ? "page" : void 0,
+		className: "fixed inset-x-0 top-14 bottom-0 z-50 flex flex-col gap-1 overflow-auto bg-navy px-4 py-4 xl:hidden",
+		children: PAGES.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+			to: item.to,
+			activeOptions: { exact: true },
+			activeProps: { className: "active text-signal" },
+			inactiveProps: { className: "text-ink" },
+			className: "nav-link flex min-h-11 items-center rounded-xl px-3 font-mono text-lg",
 			onClick: () => setMenu(false),
 			children: item.label
-		}, item.hash))
+		}, item.slug))
 	}) : null] });
 }
 function Backdrop({ name, eager }) {
@@ -1460,24 +1669,16 @@ function Footer() {
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex flex-col gap-2 sm:flex-row sm:flex-wrap",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-							className: "btn",
-							href: `mailto:${CONTACT$1.email}`,
-							children: CONTACT$1.email
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-							className: "btn btn-ghost",
-							href: CONTACT$1.phoneHref,
-							children: CONTACT$1.phone
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-							className: "btn btn-ghost",
-							href: CONTACT$1.resume,
-							download: true,
-							children: "Download resume PDF"
-						})
-					]
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+						className: "btn",
+						href: `mailto:${CONTACT$1.email}`,
+						children: CONTACT$1.email
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+						className: "btn btn-ghost",
+						href: CONTACT$1.resume,
+						download: true,
+						children: "Download resume PDF"
+					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
 					className: "flex flex-wrap gap-2",
@@ -1500,18 +1701,37 @@ function Footer() {
 		})
 	});
 }
+var SHELL_KEY = "zigh-shell-v1";
+function readShellSession() {
+	try {
+		const raw = sessionStorage.getItem(SHELL_KEY);
+		if (!raw) return null;
+		const parsed = JSON.parse(raw);
+		if (!Array.isArray(parsed.history) || !Array.isArray(parsed.cwd) || !Array.isArray(parsed.lines)) return null;
+		return {
+			history: parsed.history,
+			cwd: parsed.cwd,
+			lines: parsed.lines
+		};
+	} catch {
+		return null;
+	}
+}
 function Command({ onClose }) {
 	const navigate = useNavigate();
 	const input = (0, import_react.useRef)(null);
+	const dialog = (0, import_react.useRef)(null);
 	const scroller = (0, import_react.useRef)(null);
-	const history = (0, import_react.useRef)([]);
-	const cursor = (0, import_react.useRef)(-1);
+	const saved = readShellSession();
+	const history = (0, import_react.useRef)(saved?.history ?? []);
+	const cursor = (0, import_react.useRef)(saved?.history.length ?? -1);
 	const draft = (0, import_react.useRef)("");
-	const state = (0, import_react.useRef)({ cwd: [] });
-	const [lines, setLines] = (0, import_react.useState)([{
+	const state = (0, import_react.useRef)({ cwd: saved?.cwd ?? [] });
+	const linesRef = (0, import_react.useRef)(saved?.lines?.length ? saved.lines : [{
 		text: "Professional shell. Type help.",
 		kind: "out"
 	}]);
+	const [lines, setLines] = (0, import_react.useState)(linesRef.current);
 	const [hint, setHint] = (0, import_react.useState)("");
 	(0, import_react.useEffect)(() => {
 		input.current?.focus();
@@ -1520,8 +1740,40 @@ function Command({ onClose }) {
 		const node = scroller.current;
 		if (node) node.scrollTop = node.scrollHeight;
 	}, [lines]);
-	const push = (items) => {
-		setLines((current) => [...current, ...items].slice(-200));
+	(0, import_react.useEffect)(() => {
+		const root = dialog.current;
+		if (!root) return;
+		const onKey = (event) => {
+			if (event.key === "Escape") {
+				event.preventDefault();
+				event.stopPropagation();
+				onClose();
+				return;
+			}
+			if (event.key !== "Tab") return;
+			const focusable = [...root.querySelectorAll("button, input, a[href]")].filter((node) => !node.hasAttribute("disabled"));
+			if (focusable.length < 2) return;
+			const first = focusable[0];
+			const last = focusable[focusable.length - 1];
+			const active = document.activeElement;
+			if (active === input.current && !event.shiftKey) return;
+			if (event.shiftKey && active === first) {
+				event.preventDefault();
+				last.focus();
+			} else if (!event.shiftKey && active === last) {
+				event.preventDefault();
+				first.focus();
+			}
+		};
+		root.addEventListener("keydown", onKey);
+		return () => root.removeEventListener("keydown", onKey);
+	}, [onClose]);
+	const persist = (nextLines) => {
+		sessionStorage.setItem(SHELL_KEY, JSON.stringify({
+			history: history.current,
+			cwd: state.current.cwd,
+			lines: nextLines
+		}));
 	};
 	const run = (raw) => {
 		const text = raw.trim();
@@ -1533,19 +1785,23 @@ function Command({ onClose }) {
 		setHint("");
 		const result = exec(state.current, text, history.current);
 		state.current = result.state;
-		if (result.clear) {
-			setLines([]);
-			return;
-		}
-		push([{
-			text: `${typedAt} ${text}`,
-			kind: "cmd"
-		}, ...result.output.map((line) => ({
-			text: line,
-			kind: /^(cd|cat|ls|tree|find|grep|open): /.test(line) || line.includes("command not found") ? "err" : "out"
-		}))]);
+		const next = result.clear ? [] : [
+			...linesRef.current,
+			{
+				text: `${typedAt} ${text}`,
+				kind: "cmd"
+			},
+			...result.output.map((line) => ({
+				text: line,
+				kind: /^(cd|cat|ls|tree|find|grep|open|whoami|skills): /.test(line) || line.includes("command not found") ? "err" : "out"
+			}))
+		].slice(-200);
+		linesRef.current = next;
+		persist(next);
+		setLines(next);
 		if (result.open) {
-			navigate({ to: result.open });
+			if (result.open.endsWith(".pdf")) window.location.assign(result.open);
+			else navigate({ to: result.open });
 			onClose();
 		}
 	};
@@ -1558,11 +1814,13 @@ function Command({ onClose }) {
 		input.current.value = clamped === items.length ? draft.current : items[clamped];
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "fixed inset-x-0 bottom-0 z-50 p-3 sm:p-4",
+		ref: dialog,
+		className: "fixed inset-x-0 bottom-0 z-50 border-t border-line bg-navy p-3 shadow-2xl sm:p-4 lg:inset-y-0 lg:left-auto lg:right-0 lg:w-[28rem] lg:border-l lg:border-t-0",
 		role: "dialog",
-		"aria-label": "Command terminal",
+		"aria-modal": "true",
+		"aria-label": "Professional shell",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
-			className: "card mx-auto max-w-3xl p-3 sm:p-4",
+			className: "card mx-auto flex max-h-[54vh] flex-col p-3 sm:p-4 lg:h-full lg:max-h-none",
 			onSubmit: (event) => {
 				event.preventDefault();
 				const value = input.current?.value ?? "";
@@ -1584,12 +1842,12 @@ function Command({ onClose }) {
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					ref: scroller,
-					className: "max-h-[46vh] space-y-1 overflow-auto font-mono text-sm",
+					className: "min-h-24 flex-1 space-y-1 overflow-auto font-mono text-sm",
 					"aria-live": "polite",
 					children: lines.map((line, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: line.kind === "cmd" ? "text-signal" : line.kind === "err" ? "text-crimson-text" : "whitespace-pre-wrap break-words text-ink",
-						children: line.text
-					}, `${index}-${line.text.slice(0, 24)}`))
+						className: line.kind === "cmd" ? "min-h-5 whitespace-pre-wrap break-words text-signal" : line.kind === "err" ? "min-h-5 whitespace-pre-wrap break-words text-crimson-text" : "min-h-5 whitespace-pre-wrap break-words text-ink",
+						children: line.text === "" ? "\xA0" : line.text
+					}, `${index}-${line.kind}`))
 				}),
 				hint ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "mt-2 font-mono text-xs text-signal",
@@ -1609,12 +1867,16 @@ function Command({ onClose }) {
 						spellCheck: false,
 						onChange: () => setHint(""),
 						onKeyDown: (event) => {
-							if (event.key === "Tab") {
-								event.preventDefault();
+							if (event.key === "Tab" && !event.shiftKey) {
 								const value = input.current?.value ?? "";
 								const next = suggest(state.current.cwd, value);
-								if (input.current) input.current.value = next.next;
-								setHint(next.options.length > 1 ? next.options.join("  ") : "");
+								const canComplete = next.next !== value;
+								if (canComplete || next.options.length > 1) {
+									event.preventDefault();
+									if (canComplete && input.current) input.current.value = next.next;
+									setHint(next.options.length > 1 ? next.options.join("  ") : "");
+									return;
+								}
 							}
 							if (event.key === "ArrowUp") {
 								event.preventDefault();
@@ -1665,8 +1927,8 @@ function NotFound() {
 		]
 	});
 }
-var styles_default = "/assets/styles-C4BZOEy_.css";
-var DESCRIPTION = "Zigh Rountree-Custer, 6-year U.S. Marine Corps veteran starting a Cybersecurity degree at Golden Gate University in January 2027. Entry-level pentesting, SOC, and apprentice web and app roles. Nashville or remote.";
+var styles_default = "/assets/styles-DPZ5l6Kc.css";
+var DESCRIPTION = "Zigh Rountree-Custer, 6+ years as a U.S. Marine Corps veteran starting a Cybersecurity degree at Golden Gate University in January 2027. Entry-level pentesting, SOC, and apprentice web and app roles. Nashville or remote.";
 function publicAppHost(raw) {
 	const host = String(raw ?? "").split(",")[0].trim().split(":")[0].toLowerCase();
 	if (!host || !/^[a-z0-9.-]+$/.test(host) || !host.includes(".")) return "";
@@ -1677,8 +1939,11 @@ function publicAppHost(raw) {
 function shareHost() {
 	const fromEnv = publicAppHost(void 0);
 	if (fromEnv) return fromEnv;
-	if (typeof window !== "undefined") return publicAppHost(window.location.hostname);
-	return "";
+	if (typeof window !== "undefined") {
+		const fromWindow = publicAppHost(window.location.hostname);
+		if (fromWindow) return fromWindow;
+	}
+	return "zighresume.grok.me";
 }
 var Route$10 = createRootRoute({
 	head: () => {
@@ -1698,6 +1963,10 @@ var Route$10 = createRootRoute({
 					content: DESCRIPTION
 				},
 				{
+					name: "robots",
+					content: "index, follow"
+				},
+				{
 					name: "theme-color",
 					content: "#071422"
 				},
@@ -1709,6 +1978,14 @@ var Route$10 = createRootRoute({
 					property: "og:description",
 					content: DESCRIPTION
 				},
+				{
+					property: "og:type",
+					content: "website"
+				},
+				...host ? [{
+					property: "og:url",
+					content: `https://${host}/`
+				}] : [],
 				...ogImage ? [
 					{
 						property: "og:image",
@@ -1740,7 +2017,19 @@ var Route$10 = createRootRoute({
 				{
 					name: "twitter:card",
 					content: "summary_large_image"
-				}
+				},
+				{
+					name: "twitter:title",
+					content: "Zigh Rountree-Custer"
+				},
+				{
+					name: "twitter:description",
+					content: DESCRIPTION
+				},
+				...ogImage ? [{
+					name: "twitter:image",
+					content: ogImage
+				}] : []
 			],
 			links: [
 				{
@@ -1758,9 +2047,18 @@ var Route$10 = createRootRoute({
 				},
 				{
 					rel: "icon",
+					href: "/favicon.ico",
+					sizes: "32x32"
+				},
+				{
+					rel: "icon",
 					type: "image/svg+xml",
 					href: "/favicon.svg"
 				},
+				...host ? [{
+					rel: "canonical",
+					href: `https://${host}/`
+				}] : [],
 				{
 					rel: "stylesheet",
 					href: styles_default
@@ -1788,15 +2086,15 @@ var Route$10 = createRootRoute({
 	}),
 	notFoundComponent: NotFound
 });
-var $$splitComponentImporter$7 = () => import("./routes-Dl76Jips.mjs");
+var $$splitComponentImporter$7 = () => import("./routes-DfDlrJA6.mjs");
 var Route$9 = createFileRoute("/")({
 	component: lazyRouteComponent($$splitComponentImporter$7, "component"),
 	head: () => ({ meta: [{ title: "Zigh Rountree-Custer" }, {
 		name: "description",
-		content: "6-year U.S. Marine Corps veteran starting a Cybersecurity degree at Golden Gate University in January 2027. Entry-level pentesting, SOC analyst, and apprentice web and app roles. Nashville or remote."
+		content: "6+ years as a U.S. Marine Corps veteran starting a Cybersecurity degree at Golden Gate University in January 2027. Entry-level pentesting, SOC analyst, and apprentice web and app roles. Nashville or remote."
 	}] })
 });
-var $$splitComponentImporter$6 = () => import("./about-Bef2aHxy.mjs");
+var $$splitComponentImporter$6 = () => import("./about-DPsE3Jam.mjs");
 var Route$8 = createFileRoute("/about")({
 	component: lazyRouteComponent($$splitComponentImporter$6, "component"),
 	head: () => ({ meta: [{ title: "About | Zigh Rountree-Custer" }, {
@@ -1804,7 +2102,7 @@ var Route$8 = createFileRoute("/about")({
 		content: "Infantry mortarman, U.S. Marine Corps, March 2018 to July 2024. Starting a Cybersecurity degree at Golden Gate University in January 2027."
 	}] })
 });
-var $$splitComponentImporter$5 = () => import("./certifications-BE_8BRa2.mjs");
+var $$splitComponentImporter$5 = () => import("./certifications-B3cbzaJV.mjs");
 var Route$7 = createFileRoute("/certifications")({
 	component: lazyRouteComponent($$splitComponentImporter$5, "component"),
 	head: () => ({ meta: [{ title: "Certifications | Zigh Rountree-Custer" }, {
@@ -1812,15 +2110,15 @@ var Route$7 = createFileRoute("/certifications")({
 		content: "Completed NexGenT NCSA and FSNA, TryHackMe Pre Security, armed security and safety credentials, and coaching certifications."
 	}] })
 });
-var $$splitComponentImporter$4 = () => import("./contact-CuZ_mFOx.mjs");
+var $$splitComponentImporter$4 = () => import("./contact-Dyf1Tsx4.mjs");
 var Route$6 = createFileRoute("/contact")({
 	component: lazyRouteComponent($$splitComponentImporter$4, "component"),
 	head: () => ({ meta: [{ title: "Contact | Zigh Rountree-Custer" }, {
 		name: "description",
-		content: "Email zghaykub@gmail.com or call (615) 753-2018. Entry-level pentesting, SOC analyst, and apprentice web and app roles in Nashville, TN or remote."
+		content: "Email zghaykub@gmail.com. Entry-level pentesting, SOC analyst, and apprentice web and app roles in Nashville, TN or remote."
 	}] })
 });
-var $$splitComponentImporter$3 = () => import("./education-BEwTl0VC.mjs");
+var $$splitComponentImporter$3 = () => import("./education-BRpZU0OF.mjs");
 var Route$5 = createFileRoute("/education")({
 	component: lazyRouteComponent($$splitComponentImporter$3, "component"),
 	head: () => ({ meta: [{ title: "Education | Zigh Rountree-Custer" }, {
@@ -1828,15 +2126,15 @@ var Route$5 = createFileRoute("/education")({
 		content: "Starting a Cybersecurity degree at Golden Gate University in January 2027. Penn Foster diploma. NexGenT programs completed in 2026."
 	}] })
 });
-var $$splitComponentImporter$2 = () => import("./experience-OWCQNj5D.mjs");
+var $$splitComponentImporter$2 = () => import("./experience-DLNB4Iu1.mjs");
 var Route$4 = createFileRoute("/experience")({
 	component: lazyRouteComponent($$splitComponentImporter$2, "component"),
 	head: () => ({ meta: [{ title: "Experience | Zigh Rountree-Custer" }, {
 		name: "description",
-		content: "Patrol operations at Archangel Protective Services, Marine Corps service as an infantry mortarman, and gymnastics coaching."
+		content: "Patrol Operations Lieutenant at Archangel Protective Services, Marine Corps service as an infantry mortarman, and gymnastics coaching."
 	}] })
 });
-var $$splitComponentImporter$1 = () => import("./labs-CDHW-Kkc.mjs");
+var $$splitComponentImporter$1 = () => import("./labs-epPUjuvF.mjs");
 var Route$3 = createFileRoute("/labs")({
 	component: lazyRouteComponent($$splitComponentImporter$1, "component"),
 	head: () => ({ meta: [{ title: "Labs | Zigh Rountree-Custer" }, {
@@ -1850,7 +2148,7 @@ var Route$2 = createFileRoute("/links")({ beforeLoad: () => {
 var Route$1 = createFileRoute("/projects")({ beforeLoad: () => {
 	throw redirect({ to: "/labs" });
 } });
-var $$splitComponentImporter = () => import("./skills-Pq8T2izy.mjs");
+var $$splitComponentImporter = () => import("./skills-BiflrK-2.mjs");
 var Route = createFileRoute("/skills")({
 	component: lazyRouteComponent($$splitComponentImporter, "component"),
 	head: () => ({ meta: [{ title: "Skills | Zigh Rountree-Custer" }, {

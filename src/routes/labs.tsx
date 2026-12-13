@@ -43,7 +43,7 @@ function LabsPage() {
       </ul>
       <article className="card mt-6 max-w-3xl p-4 sm:p-6">
         <h2 className="text-xl font-semibold">Home lab</h2>
-        <p className="mt-3">Daily practice on an isolated lab. No public write-up yet. This slot stays empty until there is one.</p>
+        <p className="mt-3">Pre Security is complete. Lab work on TryHackMe and this isolated home lab is ongoing. No public write-up yet.</p>
       </article>
       <article className="card mt-4 max-w-3xl p-4 sm:p-6">
         <h2 className="text-xl font-semibold">This website</h2>
@@ -54,11 +54,6 @@ function LabsPage() {
           </a>
           .
         </p>
-      </article>
-      <article className="card mt-4 max-w-3xl p-4 sm:p-6">
-        <p className="font-mono text-xs text-muted">Open slot</p>
-        <h2 className="mt-2 text-xl font-semibold">Next write-up</h2>
-        <p className="mt-3">Reserved for a future lab write-up. Not a finished project.</p>
       </article>
     </Shell>
   );

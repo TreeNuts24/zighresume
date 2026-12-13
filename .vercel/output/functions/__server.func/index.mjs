@@ -13,6 +13,7 @@ var install_page_default = "<!DOCTYPE html>\n<html lang=\"en\" class=\"device-de
 //#region \0virtual:grok-og-identity
 var grokOgIdentity = { "site": {
 	"title": "Zigh Rountree-Custer",
+	"description": "Zigh Rountree-Custer, 6+ years as a U.S. Marine Corps veteran starting a Cybersecurity degree at Golden Gate University in January 2027. Entry-level pentesting, SOC, and apprentice web and app roles. Nashville or remote.",
 	"card": "custom",
 	"image": "/og.jpg",
 	"banner": "/x-banner.jpg"
@@ -117,17 +118,18 @@ function stripInstallParams(url) {
 function renderInstallPageHtml(template, { host, url } = {}) {
 	return String(template).replaceAll("{{APP_NAME}}", escapeHtml(appNameFromHost(host))).replaceAll("{{APP_URL}}", escapeHtml(stripInstallParams(url)));
 }
-function renderWebManifest(hostHeader) {
-	const name = appNameFromHost(hostHeader);
+function renderWebManifest(hostHeader, overrides = {}) {
+	const name = overrides.name || appNameFromHost(hostHeader);
+	const shortName = overrides.short_name || name;
 	return JSON.stringify({
 		name,
-		short_name: name,
+		short_name: shortName,
 		id: "/",
 		start_url: "/",
 		scope: "/",
 		display: "standalone",
-		background_color: "#000000",
-		theme_color: "#000000",
+		background_color: overrides.background_color || "#000000",
+		theme_color: overrides.theme_color || "#000000",
 		icons: [{
 			src: "/__grok/icon-180.png",
 			sizes: "180x180",
@@ -141,7 +143,7 @@ function grokPwaHeadTags(appName = DEFAULT_APP_NAME) {
 		["apple-touch-icon", "<link rel=\"apple-touch-icon\" href=\"/__grok/icon-180.png\">"],
 		["apple-mobile-web-app-title", `<meta name="apple-mobile-web-app-title" content="${escapeHtml(appName)}">`],
 		["apple-mobile-web-app-status-bar-style", "<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\">"],
-		["theme-color", "<meta name=\"theme-color\" content=\"#000000\">"]
+		["theme-color", "<meta name=\"theme-color\" content=\"#071422\">"]
 	];
 }
 var GROK_EXTENSIONS_SCRIPT_SRC = "https://grok.com/grok-app-builder/extensions.js";
@@ -249,11 +251,19 @@ function applyCustomCardFromFs(site, cwd) {
 function grokOgHeadTags({ host = "", appName = DEFAULT_APP_NAME, site = {}, documentTitle = "", cwd = process.cwd() } = {}) {
 	const title = resolveOgTitle(site, appName, host, documentTitle);
 	const publicHost = resolvePublicHost(host);
-	const tags = [`<meta name="twitter:card" content="summary_large_image">`, `<meta property="og:title" content="${escapeHtml(title)}">`];
+	const tags = [
+		`<meta name="twitter:card" content="summary_large_image">`,
+		`<meta property="og:title" content="${escapeHtml(title)}">`,
+		`<meta name="twitter:title" content="${escapeHtml(title)}">`
+	];
 	const description = String(site.description ?? "").trim();
-	if (description) tags.push(`<meta property="og:description" content="${escapeHtml(description)}">`);
+	if (description) {
+		tags.push(`<meta property="og:description" content="${escapeHtml(description)}">`);
+		tags.push(`<meta name="twitter:description" content="${escapeHtml(description)}">`);
+	}
 	if (String(site.type ?? "").toLowerCase() === "x:game") tags.push(`<meta property="og:type" content="x:game">`);
 	if (publicHost) {
+		tags.push(`<meta property="og:url" content="https://${publicHost}/">`);
 		const asset = resolveOgCardAsset(site, cwd);
 		const custom = Boolean(asset);
 		let image = custom ? `https://${publicHost}${asset.startsWith("/") ? asset : `/${asset}`}` : `${ogServiceUrl()}/v1/card.png?host=${encodeURIComponent(publicHost)}&title=${encodeURIComponent(title)}`;
@@ -262,6 +272,7 @@ function grokOgHeadTags({ host = "", appName = DEFAULT_APP_NAME, site = {}, docu
 		tags.push(`<meta property="og:image" content="${escapeHtml(image)}">`);
 		tags.push(`<meta property="og:image:width" content="1200">`);
 		tags.push(`<meta property="og:image:height" content="630">`);
+		tags.push(`<meta name="twitter:image" content="${escapeHtml(image)}">`);
 		const banner = String(site.banner ?? "").trim();
 		if (banner) {
 			const bannerUrl = `https://${publicHost}${banner.startsWith("/") ? banner : `/${banner}`}`;
@@ -402,6 +413,10 @@ function createHeadInjector(ctx = {}) {
 function requestHost(event) {
 	return event.req.headers.get("x-forwarded-host") ?? event.req.headers.get("host") ?? event.url.host;
 }
+var PUBLISHED_HOST = "zighresume.grok.me";
+function documentHost(event) {
+	return resolvePublicHost(requestHost(event)) || PUBLISHED_HOST;
+}
 function injectHeadStreaming(response, host) {
 	const injector = createHeadInjector({
 		host,
@@ -417,6 +432,7 @@ function injectHeadStreaming(response, host) {
 	}));
 	const headers = new Headers(response.headers);
 	headers.delete("content-length");
+	headers.set("x-robots-tag", "index, follow");
 	return new Response(transformed, {
 		status: response.status,
 		statusText: response.statusText,
@@ -427,7 +443,12 @@ async function grokPwaMiddleware(event, next) {
 	if ((event.req.method ?? "GET").toUpperCase() !== "GET") return next();
 	const path = event.url.pathname;
 	const urlWithQuery = path + event.url.search;
-	if (path === "/__grok/manifest.webmanifest" || path === "/__grok/manifest.json") return new Response(renderWebManifest(requestHost(event)), { headers: {
+	if (path === "/__grok/manifest.webmanifest" || path === "/__grok/manifest.json") return new Response(renderWebManifest(requestHost(event), {
+		name: "Zigh Ghaykub · Resume",
+		short_name: "Zigh Resume",
+		theme_color: "#071422",
+		background_color: "#071422"
+	}), { headers: {
 		"content-type": "application/manifest+json; charset=utf-8",
 		"cache-control": "no-cache"
 	} });
@@ -443,7 +464,7 @@ async function grokPwaMiddleware(event, next) {
 	}
 	if (!isDocumentPath(path)) return next();
 	const result = await next();
-	if (result instanceof Response && result.body && String(result.headers.get("content-type") ?? "").includes("text/html") && !result.headers.get("content-encoding")) return injectHeadStreaming(result, requestHost(event));
+	if (result instanceof Response && result.body && String(result.headers.get("content-type") ?? "").includes("text/html") && !result.headers.get("content-encoding")) return injectHeadStreaming(result, documentHost(event));
 	return result;
 }
 //#endregion

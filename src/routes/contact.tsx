@@ -10,7 +10,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Email zghaykub@gmail.com or call (615) 753-2018. Entry-level pentesting, SOC analyst, and apprentice web and app roles in Nashville, TN or remote.",
+          "Email zghaykub@gmail.com. Entry-level pentesting, SOC analyst, and apprentice web and app roles in Nashville, TN or remote.",
       },
     ],
   }),
@@ -24,9 +24,6 @@ function ContactPage() {
       <div className="mt-6 flex max-w-xl flex-col gap-3">
         <a className="btn" href={`mailto:${CONTACT.email}`}>
           {CONTACT.email}
-        </a>
-        <a className="btn btn-ghost" href={CONTACT.phoneHref}>
-          {CONTACT.phone}
         </a>
         <a className="btn btn-ghost" href={CONTACT.resume} download>
           Download resume PDF

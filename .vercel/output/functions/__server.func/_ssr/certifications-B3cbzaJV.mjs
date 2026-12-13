@@ -1,7 +1,7 @@
-import { C as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-import { i as CERT_GROUPS, n as Shell } from "./router-B4lxd-Ax.mjs";
+import { S as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
+import { i as CERT_GROUPS, n as Shell } from "./router-BbPQaygC.mjs";
 import { t as Fold } from "./ui-C3d4cp5N.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/certifications-BE_8BRa2.js
+//#region node_modules/.nitro/vite/services/ssr/assets/certifications-B3cbzaJV.js
 var import_jsx_runtime = require_jsx_runtime();
 function CertificationsPage() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Shell, {

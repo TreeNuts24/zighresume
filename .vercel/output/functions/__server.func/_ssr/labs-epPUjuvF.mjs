@@ -1,7 +1,7 @@
-import { C as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-import { c as LABS, l as LAB_CHIPS, n as Shell } from "./router-B4lxd-Ax.mjs";
+import { S as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
+import { c as LABS, l as LAB_CHIPS, n as Shell } from "./router-BbPQaygC.mjs";
 import { t as Fold } from "./ui-C3d4cp5N.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/labs-CDHW-Kkc.js
+//#region node_modules/.nitro/vite/services/ssr/assets/labs-epPUjuvF.js
 var import_jsx_runtime = require_jsx_runtime();
 function LabsPage() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Shell, {
@@ -53,7 +53,7 @@ function LabsPage() {
 					children: "Home lab"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "mt-3",
-					children: "Daily practice on an isolated lab. No public write-up yet. This slot stays empty until there is one."
+					children: "Pre Security is complete. Lab work on TryHackMe and this isolated home lab is ongoing. No public write-up yet."
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
@@ -76,23 +76,6 @@ function LabsPage() {
 						"."
 					]
 				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
-				className: "card mt-4 max-w-3xl p-4 sm:p-6",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "font-mono text-xs text-muted",
-						children: "Open slot"
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-						className: "mt-2 text-xl font-semibold",
-						children: "Next write-up"
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-3",
-						children: "Reserved for a future lab write-up. Not a finished project."
-					})
-				]
 			})
 		]
 	});

@@ -1,7 +1,7 @@
-import { C as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-import { d as SERVICE, n as Shell, r as AWARDS$1 } from "./router-B4lxd-Ax.mjs";
+import { S as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
+import { d as SERVICE, n as Shell, r as AWARDS$1 } from "./router-BbPQaygC.mjs";
 import { t as Fold } from "./ui-C3d4cp5N.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/about-Bef2aHxy.js
+//#region node_modules/.nitro/vite/services/ssr/assets/about-DPsE3Jam.js
 var import_jsx_runtime = require_jsx_runtime();
 function AboutPage() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Shell, {
@@ -18,8 +18,8 @@ function AboutPage() {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "mt-6 max-w-3xl space-y-4",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "I served as a U.S. Marine Corps infantry mortarman from March 2018 to July 2024 and was honorably discharged. I completed two overseas deployments, in the Indo-Pacific and the Middle East. The work was a crew, a radio, a clock, and full accountability of the gear." }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "After the Corps I led patrol operations for Archangel Protective Services in Nashville from May 2025 to June 2026. That work was site coverage, incident response, and the written report after." }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "I served 6+ years as a U.S. Marine Corps infantry mortarman from March 2018 to July 2024 and was honorably discharged. I completed two overseas deployments, in the Indo-Pacific and the Middle East. The work was a crew, a radio, a clock, and full accountability of the gear." }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "After the Corps I was Patrol Operations Lieutenant at Archangel Protective Services in Nashville from May 2025 to June 2026. That work was site coverage, incident response, and the written report after." }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "I am training for entry-level pentesting and SOC analyst work, and I am learning web and app development as an apprentice, not as prior agency work. I am starting a Cybersecurity degree at Golden Gate University in January 2027." })
 				]
 			}),
