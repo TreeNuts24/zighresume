@@ -5,7 +5,7 @@ import { NotFound } from "@/components/not-found";
 import appCss from "../styles.css?url";
 
 const DESCRIPTION =
-  "Zigh Rountree-Custer, U.S. Marine Corps veteran moving into cybersecurity. Aspiring penetration tester and SOC analyst. Nashville, TN, open to remote.";
+  "Zigh Rountree-Custer, 6-year U.S. Marine Corps veteran starting a Cybersecurity degree at Golden Gate University in January 2027. Entry-level pentesting, SOC, and apprentice web and app roles. Nashville or remote.";
 
 function publicAppHost(raw: string | undefined) {
   const host = String(raw ?? "")

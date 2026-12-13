@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { LINKS, PAGES, type PageSlug } from "@/data/resume";
+import { CONTACT, JUMPS, LINKS, type PageSlug } from "@/data/resume";
+import { exec, promptFor, QUICK_COMMANDS, suggest, type TermState } from "@/lib/terminal";
 
 const INTRO_KEY = "zigh-intro-seen";
 
@@ -43,7 +44,7 @@ export function Shell({
       <Progress />
       <Header menu={menu} setMenu={setMenu} onCommand={() => setCommand(true)} />
       <Backdrop name={page} eager={page === "home"} />
-      <main id="content" className="page-in relative z-10 mx-auto max-w-5xl px-4 py-8 pb-16 sm:px-6 sm:py-12">
+      <main id="content" className="page-in relative z-10 mx-auto max-w-5xl px-4 py-6 pb-16 sm:px-6 sm:py-8">
         {children}
       </main>
       <Footer />
@@ -79,48 +80,57 @@ function Header({
   onCommand: () => void;
 }) {
   const path = useRouterState({ select: (state) => state.location.pathname });
+  const hash = useRouterState({ select: (state) => state.location.hash });
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-navy/90 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
-        <Link to="/" className="truncate text-sm font-semibold text-ink">
-          Zigh Rountree-Custer
-        </Link>
-        <nav aria-label="Pages" className="hidden items-center gap-1 lg:flex">
-          {PAGES.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className={`nav-link inline-flex h-11 items-center px-2 font-mono text-sm ${isCurrent(path, item.to) ? "text-signal" : "text-muted"}`}
-              aria-current={isCurrent(path, item.to) ? "page" : undefined}
+    <>
+      <header className="sticky top-0 z-40 border-b border-line bg-navy/90 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
+          <Link to="/" className="truncate text-sm font-semibold text-ink">
+            Zigh Rountree-Custer
+          </Link>
+          <nav aria-label="Sections" className="hidden items-center gap-1 lg:flex">
+            {JUMPS.map((item) => (
+              <Link
+                key={item.hash}
+                to="/"
+                hash={item.hash}
+                className={`nav-link inline-flex h-11 items-center px-2 font-mono text-sm ${path === "/" && hash === item.hash ? "text-signal" : "text-muted"}`}
+                aria-current={path === "/" && hash === item.hash ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="flex items-center gap-2">
+            <button type="button" className="btn-ghost inline-flex h-11 items-center rounded-lg px-3 font-mono text-sm" onClick={onCommand}>
+              {">_"}
+            </button>
+            <button
+              type="button"
+              className="inline-flex h-11 items-center rounded-lg border border-line px-3 font-mono text-sm text-signal lg:hidden"
+              aria-expanded={menu}
+              aria-controls="nav-drawer"
+              onClick={() => setMenu(!menu)}
             >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="flex items-center gap-2">
-          <button type="button" className="btn-ghost inline-flex h-11 items-center rounded-lg px-3 font-mono text-sm" onClick={onCommand}>
-            {">_"}
-          </button>
-          <button
-            type="button"
-            className="inline-flex h-11 items-center rounded-lg border border-line px-3 font-mono text-sm text-signal lg:hidden"
-            aria-expanded={menu}
-            aria-controls="nav-drawer"
-            onClick={() => setMenu(!menu)}
-          >
-            {menu ? "Close" : "Menu"}
-          </button>
+              {menu ? "Close" : "Menu"}
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
       {menu ? (
-        <nav id="nav-drawer" aria-label="Pages" className="fixed inset-0 top-14 z-40 flex flex-col gap-1 overflow-auto bg-navy px-4 py-4 lg:hidden">
-          {PAGES.map((item) => (
+        <nav
+          id="nav-drawer"
+          aria-label="Pages"
+          className="fixed inset-x-0 top-14 bottom-0 z-50 flex flex-col gap-1 overflow-auto bg-navy px-4 py-4 lg:hidden"
+        >
+          {JUMPS.map((item) => (
             <Link
-              key={item.to}
-              to={item.to}
-              className={`nav-link flex min-h-11 items-center rounded-xl px-3 font-mono text-lg ${isCurrent(path, item.to) ? "text-signal" : "text-ink"}`}
-              aria-current={isCurrent(path, item.to) ? "page" : undefined}
+              key={item.hash}
+              to="/"
+              hash={item.hash}
+              className={`nav-link flex min-h-11 items-center rounded-xl px-3 font-mono text-lg ${path === "/" && hash === item.hash ? "text-signal" : "text-ink"}`}
+              aria-current={path === "/" && hash === item.hash ? "page" : undefined}
               onClick={() => setMenu(false)}
             >
               {item.label}
@@ -128,13 +138,8 @@ function Header({
           ))}
         </nav>
       ) : null}
-    </header>
+    </>
   );
-}
-
-function isCurrent(path: string, to: string) {
-  if (to === "/") return path === "/";
-  return path === to;
 }
 
 function Backdrop({ name, eager }: { name: PageSlug; eager: boolean }) {
@@ -188,8 +193,21 @@ function Backdrop({ name, eager }: { name: PageSlug; eager: boolean }) {
 
 function Footer() {
   return (
-    <footer className="relative z-10 border-t border-line bg-navy/80">
+    <footer id="contact" className="relative z-10 border-t border-line bg-navy/80">
       <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-8 sm:px-6">
+        <p className="font-mono text-xs text-crimson-text">Contact</p>
+        <h2 className="text-2xl font-semibold tracking-tight">Ten minutes is enough to see the fit.</h2>
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+          <a className="btn" href={`mailto:${CONTACT.email}`}>
+            {CONTACT.email}
+          </a>
+          <a className="btn btn-ghost" href={CONTACT.phoneHref}>
+            {CONTACT.phone}
+          </a>
+          <a className="btn btn-ghost" href={CONTACT.resume} download>
+            Download resume PDF
+          </a>
+        </div>
         <ul className="flex flex-wrap gap-2">
           {LINKS.map((link) => (
             <li key={link.href}>
@@ -200,16 +218,7 @@ function Footer() {
             </li>
           ))}
         </ul>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-sm text-signal">Nashville, TN | open to remote</p>
-          <button
-            type="button"
-            className="inline-flex min-h-11 items-center font-mono text-sm text-signal"
-            onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
-          >
-            Back to top
-          </button>
-        </div>
+        <p className="max-w-2xl text-muted">Nashville and Middle Tennessee, or remote. Entry-level pentesting, SOC analyst, and apprentice web and app roles.</p>
       </div>
     </footer>
   );
@@ -218,72 +227,69 @@ function Footer() {
 function Command({ onClose }: { onClose: () => void }) {
   const navigate = useNavigate();
   const input = useRef<HTMLInputElement>(null);
-  const [lines, setLines] = useState<string[]>(["Type help. Pages also work from the menu."]);
+  const scroller = useRef<HTMLDivElement>(null);
+  const history = useRef<string[]>([]);
+  const cursor = useRef(-1);
+  const draft = useRef("");
+  const state = useRef<TermState>({ cwd: [] });
+  const [lines, setLines] = useState<{ text: string; kind: "cmd" | "out" | "err" }[]>([
+    { text: "Professional shell. Type help.", kind: "out" },
+  ]);
+  const [hint, setHint] = useState("");
 
   useEffect(() => {
     input.current?.focus();
   }, []);
 
+  useEffect(() => {
+    const node = scroller.current;
+    if (node) node.scrollTop = node.scrollHeight;
+  }, [lines]);
+
+  const push = (items: { text: string; kind: "cmd" | "out" | "err" }[]) => {
+    setLines((current) => [...current, ...items].slice(-200));
+  };
+
   const run = (raw: string) => {
     const text = raw.trim();
-    const [cmd, ...rest] = text.toLowerCase().split(/\s+/);
-    const arg = rest.join(" ");
-    const echo = `$ ${text || ""}`;
-    if (!cmd) return;
-    if (cmd === "clear") {
+    if (!text) return;
+    const typedAt = promptFor(state.current.cwd);
+    history.current = [...history.current, text].slice(-50);
+    cursor.current = history.current.length;
+    draft.current = "";
+    setHint("");
+    const result = exec(state.current, text, history.current);
+    state.current = result.state;
+    if (result.clear) {
       setLines([]);
       return;
     }
-    if (cmd === "help") {
-      setLines((current) => [...current, echo, "help, whoami, ls, open <page>, certs, labs, links, clear"]);
-      return;
-    }
-    if (cmd === "whoami") {
-      setLines((current) => [
-        ...current,
-        echo,
-        "Zigh Rountree-Custer. USMC veteran | moving into cybersecurity | builds apps and sites.",
-      ]);
-      return;
-    }
-    if (cmd === "ls") {
-      setLines((current) => [...current, echo, PAGES.map((item) => item.slug).join("  ")]);
-      return;
-    }
-    if (cmd === "certs") {
-      setLines((current) => [
-        ...current,
-        echo,
-        "NCSA Oct 2026. FSNA Sep 2026. TryHackMe Pre Security Sep 2026. More on /certifications.",
-      ]);
-      return;
-    }
-    if (cmd === "labs") {
-      setLines((current) => [...current, echo, "NCSA hands-on labs, Sep 2026, complete. Open /labs."]);
-      return;
-    }
-    if (cmd === "links") {
-      setLines((current) => [...current, echo, ...LINKS.map((link) => `${link.label}: ${link.href}`)]);
-      return;
-    }
-    if (cmd === "open") {
-      const match = PAGES.find((item) => item.slug === arg || item.label.toLowerCase() === arg);
-      if (!match) {
-        setLines((current) => [...current, echo, "I don't know that page. Try ls."]);
-        return;
-      }
-      setLines((current) => [...current, echo, `Opening ${match.label}.`]);
-      void navigate({ to: match.to });
+    push([
+      { text: `${typedAt} ${text}`, kind: "cmd" },
+      ...result.output.map((line) => ({
+        text: line,
+        kind: /^(cd|cat|ls|tree|find|grep|open): /.test(line) || line.includes("command not found") ? ("err" as const) : ("out" as const),
+      })),
+    ]);
+    if (result.open) {
+      void navigate({ to: result.open });
       onClose();
-      return;
     }
-    setLines((current) => [...current, echo, "Unknown command. Type help."]);
+  };
+
+  const recall = (next: number) => {
+    const items = history.current;
+    if (!items.length || !input.current) return;
+    if (cursor.current === items.length) draft.current = input.current.value;
+    const clamped = Math.max(0, Math.min(items.length, next));
+    cursor.current = clamped;
+    input.current.value = clamped === items.length ? draft.current : items[clamped];
   };
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-4" role="dialog" aria-label="Command terminal">
       <form
-        className="card mx-auto max-w-2xl p-3"
+        className="card mx-auto max-w-3xl p-3 sm:p-4"
         onSubmit={(event) => {
           event.preventDefault();
           const value = input.current?.value ?? "";
@@ -291,21 +297,65 @@ function Command({ onClose }: { onClose: () => void }) {
           run(value);
         }}
       >
-        <div className="mb-2 flex items-center justify-between">
-          <p className="font-mono text-xs text-signal">command</p>
-          <button type="button" className="font-mono text-xs text-muted" onClick={onClose}>
+        <div className="mb-2 flex items-center justify-between gap-3">
+          <p className="font-mono text-xs text-signal">{promptFor(state.current.cwd)}</p>
+          <button type="button" className="inline-flex min-h-11 items-center px-2 font-mono text-sm text-ink" onClick={onClose}>
             Close
           </button>
         </div>
-        <div className="max-h-40 space-y-1 overflow-auto font-mono text-sm text-muted">
+        <div ref={scroller} className="max-h-[46vh] space-y-1 overflow-auto font-mono text-sm" aria-live="polite">
           {lines.map((line, index) => (
-            <p key={`${index}-${line}`}>{line}</p>
+            <p key={`${index}-${line.text.slice(0, 24)}`} className={line.kind === "cmd" ? "text-signal" : line.kind === "err" ? "text-crimson-text" : "whitespace-pre-wrap break-words text-ink"}>
+              {line.text}
+            </p>
           ))}
         </div>
+        {hint ? <p className="mt-2 font-mono text-xs text-signal">{hint}</p> : null}
         <label className="mt-2 flex items-center gap-2 font-mono text-sm text-signal">
-          <span>$</span>
-          <input ref={input} className="min-h-11 w-full bg-transparent text-ink outline-none" aria-label="Command" autoComplete="off" />
+          <span aria-hidden="true">$</span>
+          <input
+            ref={input}
+            className="min-h-11 w-full bg-transparent text-ink outline-none"
+            aria-label="Command"
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            onChange={() => setHint("")}
+            onKeyDown={(event) => {
+              if (event.key === "Tab") {
+                event.preventDefault();
+                const value = input.current?.value ?? "";
+                const next = suggest(state.current.cwd, value);
+                if (input.current) input.current.value = next.next;
+                setHint(next.options.length > 1 ? next.options.join("  ") : "");
+              }
+              if (event.key === "ArrowUp") {
+                event.preventDefault();
+                recall(cursor.current - 1);
+              }
+              if (event.key === "ArrowDown") {
+                event.preventDefault();
+                recall(cursor.current + 1);
+              }
+            }}
+          />
         </label>
+        <div className="mt-3 flex flex-wrap gap-2" aria-label="Quick commands">
+          {QUICK_COMMANDS.map((command) => (
+            <button
+              key={command}
+              type="button"
+              className="chip"
+              onClick={() => {
+                if (input.current) input.current.value = "";
+                run(command);
+                input.current?.focus();
+              }}
+            >
+              {command}
+            </button>
+          ))}
+        </div>
       </form>
     </div>
   );

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { SKILL_GROUPS } from "@/data/resume";
+import { SKILL_FILTERS, SKILL_GROUPS, skillTone } from "@/data/resume";
 import { Shell } from "@/components/shell";
 
 export const Route = createFileRoute("/skills")({
@@ -18,18 +18,16 @@ export const Route = createFileRoute("/skills")({
 });
 
 function SkillsPage() {
-  const [group, setGroup] = useState<string>("all");
-  const groups = SKILL_GROUPS.filter((item) => group === "all" || item.id === group);
+  const [group, setGroup] = useState("all");
+  const selected = SKILL_FILTERS.find((item) => item.id === group) ?? SKILL_FILTERS[0];
+  const groups = SKILL_GROUPS.filter((item) => selected.id === "all" || (selected.groups as readonly string[]).includes(item.id));
 
   return (
     <Shell page="skills">
       <p className="font-mono text-sm text-crimson-text">05 / skills</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Skills</h1>
       <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter skills">
-        <button type="button" className="chip" aria-pressed={group === "all"} onClick={() => setGroup("all")}>
-          All
-        </button>
-        {SKILL_GROUPS.map((item) => (
+        {SKILL_FILTERS.map((item) => (
           <button key={item.id} type="button" className="chip" aria-pressed={group === item.id} onClick={() => setGroup(item.id)}>
             {item.label}
           </button>
@@ -37,13 +35,13 @@ function SkillsPage() {
       </div>
       <div className="mt-8 grid max-w-3xl gap-6">
         {groups.map((item) => (
-          <section key={item.id}>
-            <h2 className="text-xl font-semibold">{item.label}</h2>
-            {"note" in item && item.note ? <p className="mt-1 font-mono text-sm text-crimson-text">{item.note}</p> : null}
-            <ul className="mt-3 flex flex-wrap gap-2">
+          <section key={item.id} className="skill-card card-lift">
+            <h2>{item.label}</h2>
+            <p className="mt-3 text-ink">{item.proof}</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
               {item.items.map((skill) => (
-                <li key={skill}>
-                  <span className="chip inline-flex items-center">{skill}</span>
+                <li key={skill} className={skillTone(item.id)}>
+                  {skill}
                 </li>
               ))}
             </ul>

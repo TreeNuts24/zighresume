@@ -192,6 +192,71 @@
   border: 1px solid var(--color-signal);
 }
 
+.tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+  padding: 0.15rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.tag-cyber,
+.tag-web,
+.tag-slate {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.tag-cyber {
+  border-color: var(--color-signal);
+  color: var(--color-signal);
+  background: color-mix(in srgb, var(--color-signal) 14%, var(--color-navy));
+}
+
+.tag-web {
+  border-color: var(--color-crimson-text);
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-crimson) 28%, var(--color-navy));
+}
+
+.tag-slate {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-ink) 10%, var(--color-navy));
+}
+
+.skill-card {
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  border-radius: 1rem;
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.skill-card h2,
+.skill-card h3 {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tag-cyber:hover,
+  .tag-web:hover,
+  .tag-slate:hover {
+    filter: brightness(1.2);
+  }
+}
+
 .chip {
   min-height: 44px;
   border-radius: 999px;

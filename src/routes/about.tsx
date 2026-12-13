@@ -11,7 +11,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "I served as a U.S. Marine Corps infantry mortarman from March 2018 to July 2024. I am training for security operations and starting an A.A. at Golden Gate University in January 2027.",
+          "Infantry mortarman, U.S. Marine Corps, March 2018 to July 2024. Starting a Cybersecurity degree at Golden Gate University in January 2027.",
       },
     ],
   }),
@@ -30,7 +30,7 @@ function AboutPage() {
           After the Corps I led patrol operations for Archangel Protective Services in Nashville from May 2025 to June 2026. That work was site coverage, incident response, and the written report after.
         </p>
         <p>
-          I am training for entry-level security operations and cybersecurity analyst work. I build apps and sites, and I am starting my A.A. in General Studies at Golden Gate University in January 2027. Six years of Marine Corps leadership, discipline, and accountability under pressure, plus civilian incident response and reporting, carry over to alert triage and clear documentation.
+          I am training for entry-level pentesting and SOC analyst work, and I am learning web and app development as an apprentice, not as prior agency work. I am starting a Cybersecurity degree at Golden Gate University in January 2027.
         </p>
       </div>
       <h2 className="mt-10 text-2xl font-semibold">Service</h2>

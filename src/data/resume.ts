@@ -11,6 +11,22 @@ export const PAGES = [
 
 export type PageSlug = (typeof PAGES)[number]["slug"];
 
+export const JUMPS = [
+  { hash: "skills", label: "Skills" },
+  { hash: "work", label: "Work" },
+  { hash: "fit", label: "Fit" },
+  { hash: "education", label: "Path" },
+  { hash: "service", label: "Service" },
+  { hash: "contact", label: "Contact" },
+] as const;
+
+export const CONTACT = {
+  email: "zghaykub@gmail.com",
+  phone: "(615) 753-2018",
+  phoneHref: "tel:+16157532018",
+  resume: "/resume.pdf",
+} as const;
+
 export const AWARDS = [
   "Marine Corps Good Conduct Medal",
   "National Defense Service Medal",
@@ -45,13 +61,13 @@ export const STATS = [
 
 export const SERVICE = [
   {
-    title: "Lance Corporal (E3), Infantry Mortarman (MOS 0341)",
+    title: "Infantry Mortarman (MOS 0341)",
     body: "U.S. Marine Corps, Mar 2018 to Jul 2024. Honorable discharge. Two overseas deployments.",
   },
   {
     title: "Training timeline",
     id: "training",
-    body: "From my Joint Services Transcript: Recruit Training (Mar to Jun 2018); Basic Infantry Marine (Jun to Aug 2018); Infantry Mortarman course (Aug to Sep 2018); Leading Marines distance education (Dec 2018 to May 2019); Lance Corporals Leadership and Ethics Seminar (May 2019); Risk Management course (Oct 2018); Defensive driving and collision avoidance courses (Jun 2020); Advanced Mortarman course (Jan to Mar 2023).",
+    body: "From my Joint Services Transcript: Recruit Training (Mar to Jun 2018); Basic Infantry Marine (Jun to Aug 2018); Infantry Mortarman course (Aug to Sep 2018); Leading Marines (Dec 2018 to May 2019); leadership and ethics seminar (May 2019); Risk Management (Oct 2018); defensive driving (Jun 2020); Advanced Mortarman course (Jan to Mar 2023).",
   },
   {
     title: "Awards",
@@ -68,7 +84,7 @@ export const SERVICE = [
 
 export const JOBS = [
   {
-    role: "Patrol Operations Lieutenant / Armed Security Officer",
+    role: "Armed Security Officer",
     org: "Archangel Protective Services, Nashville, TN",
     when: "May 2025 to Jun 2026",
     tags: ["Security", "Leadership"],
@@ -82,7 +98,7 @@ export const JOBS = [
     body: "I taught advanced gymnastics and tumbling classes. I oversaw safety, inspection, and maintenance of gym equipment, and I mentored coaching staff on teaching methods and drill design.",
   },
   {
-    role: "Lance Corporal (E3), Infantry Mortarman (MOS 0341)",
+    role: "Infantry Mortarman (MOS 0341)",
     org: "U.S. Marine Corps",
     when: "Mar 2018 to Jul 2024",
     tags: ["Security", "Leadership"],
@@ -161,51 +177,56 @@ export const LABS = [
 
 export const LAB_CHIPS = ["Python port scanner", "Cryptography labs", "Incident response labs"] as const;
 
+export const SKILL_FILTERS = [
+  { id: "all", label: "All", groups: [] },
+  { id: "cyber", label: "Cybersecurity", groups: ["offensive", "soc", "scripting"] },
+  { id: "net", label: "Networking & OS", groups: ["network"] },
+  { id: "web", label: "Web & Dev", groups: ["web"] },
+] as const;
+
+export const CORE_STACK = ["Nmap", "Wireshark", "Burp Suite", "OpenVAS", "Kali Linux", "Basic Python"] as const;
+
+export function skillTone(id: string) {
+  if (id === "web") return "tag tag-web";
+  if (id === "offensive" || id === "soc" || id === "scripting") return "tag tag-cyber";
+  return "tag tag-slate";
+}
+
 export const SKILL_GROUPS = [
   {
-    id: "testing",
-    label: "Testing and offensive",
-    note: "Lab use",
-    items: ["Nmap", "OpenVAS", "Burp Suite", "OWASP ZAP", "Metasploit", "hashcat", "airodump-ng", "OWASP Juice Shop"],
+    id: "offensive",
+    label: "Offensive security and pentesting labs",
+    proof: "NCSA labs: recon scans, an OpenVAS assessment, an isolated exploit lab, hash cracking, and a wireless scan. Juice Shop tested with Burp and ZAP.",
+    items: ["Nmap", "OpenVAS", "Burp Suite", "OWASP ZAP", "Metasploit", "hashcat", "airodump-ng", "OWASP Juice Shop", "TryHackMe"],
   },
   {
-    id: "defense",
-    label: "Defensive and SOC concepts",
-    items: [
-      "Alert triage",
-      "SIEM concepts (log correlation, alerting)",
-      "Log analysis",
-      "Incident response",
-      "IOCs",
-      "Threat detection",
-      "MITRE ATT&CK (familiarity)",
-      "CIA triad",
-      "Security controls",
-    ],
-  },
-  {
-    id: "forensics",
-    label: "Forensics",
-    items: ["Wireshark and packet analysis", "Volatility 3", "foremost"],
+    id: "soc",
+    label: "SOC, defensive, and monitoring",
+    proof: "Packet-capture, memory-dump, and file-carving labs, plus a written evidence report. SIEM and ATT&CK are study-level, not a finished detection lab.",
+    items: ["Wireshark", "Volatility 3", "foremost", "Alert triage", "Log analysis", "Incident response", "IOCs", "Threat detection", "SIEM concepts", "MITRE ATT&CK", "CIA triad", "Security controls"],
   },
   {
     id: "network",
-    label: "Networking",
-    items: ["TCP/IP", "OSI model", "Subnetting", "VLANs", "Routing", "DNS/DHCP/HTTP(S)", "Secure protocols", "Cisco Packet Tracer"],
+    label: "Networking and operating systems",
+    proof: "NexGenT Full Stack Network Associate, Sep 2026. Home lab runs Kali, Ubuntu Server, and Windows guests in VirtualBox.",
+    items: ["TCP/IP", "OSI model", "Subnetting", "VLANs", "Routing", "DNS, DHCP, HTTP(S)", "Secure protocols", "Cisco Packet Tracer", "Kali Linux", "Ubuntu Server", "Windows 11", "Linux command line", "VirtualBox"],
   },
   {
-    id: "systems",
-    label: "Systems and tools",
-    items: ["Kali Linux", "Ubuntu Server", "Windows 11", "Linux command line", "VirtualBox", "Basic Python", "VeraCrypt", "Cryptography concepts"],
+    id: "web",
+    label: "Web and app development",
+    proof: "Shipped this live resume site. Apprentice level. Not prior agency work.",
+    items: ["This live resume site", "Responsive layout", "Page structure"],
   },
   {
-    id: "professional",
-    label: "Professional",
-    items: ["Incident report writing", "Documentation", "SOP adherence", "Team leadership and training", "Composure under pressure"],
+    id: "scripting",
+    label: "Scripting, automation, and tooling",
+    proof: "NCSA Python port scanner and cryptography labs. VeraCrypt practice in the home lab.",
+    items: ["Basic Python", "Python port scanner", "Cryptography concepts", "VeraCrypt"],
   },
   {
-    id: "build",
-    label: "App and site development",
-    items: ["I build apps and sites with Grok"],
+    id: "ops",
+    label: "Operational execution and documentation",
+    proof: "NCSA evidence report. Incident reports in armed security work. Six years of Marine Corps accountability.",
+    items: ["Documentation", "SOP adherence", "Incident reports", "Troubleshooting under pressure", "Team leadership", "Reliability"],
   },
 ] as const;
