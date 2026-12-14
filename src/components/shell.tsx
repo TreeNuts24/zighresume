@@ -328,7 +328,9 @@ function Command({ onClose }: { onClose: () => void }) {
     persist(next);
     setLines(next);
     if (result.open) {
+      const hashAt = result.open.indexOf("#");
       if (result.open.endsWith(".pdf")) window.location.assign(result.open);
+      else if (hashAt >= 0) void navigate({ to: result.open.slice(0, hashAt) || "/", hash: result.open.slice(hashAt + 1) });
       else void navigate({ to: result.open });
       onClose();
     }

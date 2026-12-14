@@ -189,7 +189,7 @@ const OPEN_PAGES: Record<string, string> = {
   education: "/education",
   contact: "/contact",
   links: "/links",
-  projects: "/projects",
+  projects: "/#projects",
   resume: "/resume.pdf",
 };
 

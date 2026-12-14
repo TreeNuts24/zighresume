@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, type ComponentType } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { Car, ClipboardList, Kanban, ShieldCheck, Siren } from "lucide-react";
 import { AWARDS, CONTACT, CORE_STACK, LAB_CHIPS, LINKS, SKILL_FILTERS, SKILL_GROUPS, skillTone } from "@/data/resume";
 import { Shell } from "@/components/shell";
 
@@ -24,6 +25,56 @@ const PROOF = [
   "Available in Nashville / Middle TN or remote",
 ];
 
+const LIVE_PROJECTS: {
+  name: string;
+  href: string;
+  purpose: string;
+  tags: string[];
+  tone: string;
+  icon: ComponentType<{ size?: number; className?: string; "aria-hidden"?: boolean }>;
+}[] = [
+  {
+    name: "Sirenlog",
+    href: "https://sirenlog.zighresume.com",
+    purpose: "SOC alert triage sandbox: review logs, work alerts, and write the report.",
+    tags: ["SOC triage", "Log analysis", "Incident response"],
+    tone: "tag tag-cyber",
+    icon: Siren,
+  },
+  {
+    name: "Pentledger",
+    href: "https://pentledger.zighresume.com",
+    purpose: "Interactive pentest report with findings, a CVSS v3.1 calculator, and a fix tracker.",
+    tags: ["Pentest reporting", "CVSS v3.1", "Remediation"],
+    tone: "tag tag-cyber",
+    icon: ClipboardList,
+  },
+  {
+    name: "Headlatch",
+    href: "https://headlatch.zighresume.com",
+    purpose: "HTTP security header checker that grades a site and drafts server fixes.",
+    tags: ["HTTP headers", "Web security", "Hardening"],
+    tone: "tag tag-cyber",
+    icon: ShieldCheck,
+  },
+  {
+    name: "Kanquill",
+    href: "https://kanquill.zighresume.com",
+    purpose: "Operations task board with Kanban, list, and calendar views, saved in the browser.",
+    tags: ["React", "State management", "CRUD"],
+    tone: "tag tag-web",
+    icon: Kanban,
+  },
+  {
+    name: "Gloss Row",
+    href: "https://glossrow.zighresume.com",
+    purpose: "Auto-detailing booking concept with packages, a service area, and booking forms.",
+    tags: ["UI design", "Forms", "Responsive"],
+    tone: "tag tag-web",
+    icon: Car,
+  },
+];
+
 function HomePage() {
   return (
     <Shell page="home">
@@ -33,6 +84,7 @@ function HomePage() {
         <p className="mt-3 max-w-3xl text-lg">
           Starting a Cybersecurity degree at Golden Gate University in January 2027. Looking for entry-level offensive security and SOC work, plus apprentice web and app roles.
         </p>
+        <LiveProjectStrip />
         <ul className="mt-4 flex flex-wrap gap-2">
           {["Pentesting / Offensive Security", "SOC Analyst", "Web and app development, entry-level"].map((role) => (
             <li key={role} className="tag">
@@ -78,6 +130,8 @@ function HomePage() {
           </a>
         </div>
       </section>
+
+      <LiveProjects />
 
       <SkillBoard />
 
@@ -191,6 +245,73 @@ function HomePage() {
         </p>
       </section>
     </Shell>
+  );
+}
+
+function LiveProjectStrip() {
+  return (
+    <div className="mt-3 rounded-xl border border-line border-l-[3px] border-l-signal bg-panel/90 px-2.5 py-2">
+      <div className="flex items-center justify-between gap-2">
+        <p className="flex min-w-0 items-center gap-2 font-mono text-[10px] font-bold tracking-wide text-signal uppercase sm:text-xs">
+          <span className="relative inline-flex h-2 w-2 shrink-0" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full rounded-full bg-signal opacity-70 motion-safe:animate-ping" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-signal shadow-[0_0_8px_#39ff14]" />
+          </span>
+          <span className="whitespace-nowrap">LIVE PROJECTS: 5 WORKING DEMOS</span>
+        </p>
+        <a className="shrink-0 font-mono text-xs text-signal underline underline-offset-2" href="#projects">
+          Details
+        </a>
+      </div>
+      <ul className="mt-1.5 grid grid-cols-2 gap-1.5 min-[360px]:grid-cols-3 xl:grid-cols-5">
+        {LIVE_PROJECTS.map((project) => (
+          <li key={project.href} className="min-w-0">
+            <a
+              className="inline-flex h-11 w-full items-center justify-center truncate rounded-full border border-signal bg-navy px-2 font-mono text-[11px] text-signal"
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {project.name}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function LiveProjects() {
+  return (
+    <section id="projects" className="mt-10 scroll-mt-24">
+      <h2 className="text-2xl font-semibold tracking-tight">Live projects I built</h2>
+      <div className="mt-4 grid gap-3 lg:grid-cols-2">
+        {LIVE_PROJECTS.map((project) => {
+          const Icon = project.icon;
+          return (
+            <article key={project.href} className="card card-lift p-4 sm:p-5">
+              <div className="flex items-center gap-2">
+                <Icon size={18} className="shrink-0 text-signal" aria-hidden />
+                <h3 className="text-xl font-semibold">{project.name}</h3>
+              </div>
+              <p className="mt-2">{project.purpose}</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <li key={tag} className={project.tone}>
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+              <a className="btn mt-4" href={project.href} target="_blank" rel="noopener noreferrer">
+                Live demo
+                <span className="sr-only"> of {project.name} (opens in a new tab)</span>
+              </a>
+            </article>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
