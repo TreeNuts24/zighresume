@@ -48,7 +48,7 @@ test("cat, grep, and unknown flags", () => {
   assert.match(exec(root, "ls -z").output[0], /unknown option/);
   assert.equal(exec(root, "open resume").open, "/resume.pdf");
   assert.equal(exec(root, "open links").open, "/links");
-  assert.equal(exec(root, "open projects").open, "/projects");
+  assert.equal(exec(root, "open projects").open, "/#projects");
 });
 
 test("whoami, skills, and contact stay on the public record", () => {
