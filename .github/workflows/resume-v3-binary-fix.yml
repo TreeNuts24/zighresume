@@ -1,0 +1,37 @@
+name: resume-v3-binary-fix
+on:
+  push:
+    branches: [resume-v3]
+permissions:
+  contents: write
+jobs:
+  fix:
+    if: github.ref == 'refs/heads/resume-v3'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: resume-v3
+      - name: Restore binary PDF
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          p = "public/resume.pdf"
+          d = open(p, "rb").read()
+          try:
+              o = d.decode("utf-8").encode("latin-1")
+          except Exception as e:
+              print("no change needed or cannot decode:", e); o = d
+          if hashlib.md5(o).hexdigest() == "fa5955c110830905aef0510cbebc5404":
+              open(p, "wb").write(o); print("restored", len(o))
+          else:
+              print("md5 mismatch", hashlib.md5(o).hexdigest(), len(o))
+          PY
+          rm -f probe-binary-test.bin
+          rm -f .github/workflows/resume-v3-binary-fix.yml
+          git config user.name "Zigh Rountree-Custer"
+          git config user.email "zghaykub@gmail.com"
+          git add -A public/resume.pdf probe-binary-test.bin .github/workflows/resume-v3-binary-fix.yml
+          git diff --cached --stat
+          git commit -m "Restore public/resume.pdf to the binary v3 resume; remove temporary fix workflow and probe file" || echo "nothing to commit"
+          git push origin HEAD:resume-v3
