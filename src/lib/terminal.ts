@@ -79,7 +79,7 @@ I build pages so I can see how a site is put together, and how a sloppy one fail
 const OPS = `Operational execution and documentation
 Documentation, SOP adherence, incident reports, troubleshooting under pressure, team leadership, reliability.
 NCSA evidence report.
-Patrol Operations Lieutenant, Archangel Protective Services, Nashville, May 2025 to June 2026: site coverage, incident response, and the written report after.
+Security Officer, Archangel Protective Services, Nashville, May 2025 to June 2026: site coverage, incident response, and the written report after.
 6+ years of Marine Corps accountability. Two overseas deployments.`;
 
 const LAB_FOCUS = `Hands-on focus

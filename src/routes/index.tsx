@@ -244,7 +244,7 @@ function HomePage() {
           ))}
         </ul>
         <p className="mt-4 max-w-3xl text-muted">
-          After the Corps: Patrol Operations Lieutenant, Archangel Protective Services, Nashville, May 2025 to Jun 2026. Site coverage, incident response, and the written report after.
+          After the Corps: Security Officer, Archangel Protective Services, Nashville, May 2025 to Jun 2026. Site coverage, incident response, and the written report after.
         </p>
       </section>
     </Shell>
