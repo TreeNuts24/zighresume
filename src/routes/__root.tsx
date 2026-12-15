@@ -71,11 +71,13 @@ export const Route = createRootRoute({
         ...(ogImage ? [{ name: "twitter:image", content: ogImage }] : []),
       ],
       links: [
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+        // Self-hosted IBM Plex Sans: the h1 (LCP text) uses it, so preload it.
         {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap",
+          rel: "preload",
+          href: "/fonts/ibm-plex-sans-var-latin.woff2",
+          as: "font",
+          type: "font/woff2",
+          crossOrigin: "anonymous",
         },
         { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
         { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
