@@ -5,7 +5,10 @@ import { Shell } from "@/components/shell";
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
   head: () => ({
+    links: [{ rel: "canonical", href: "https://zighresume.com/contact" }],
     meta: [
+      { name: "robots", content: "index, follow" },
+      { property: "og:url", content: "https://zighresume.com/contact" },
       { title: "Contact | Zigh Rountree-Custer" },
       {
         name: "description",

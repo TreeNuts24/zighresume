@@ -9,7 +9,10 @@ const FILTERS = ["All", "Security", "Leadership", "Coaching"] as const;
 export const Route = createFileRoute("/experience")({
   component: ExperiencePage,
   head: () => ({
+    links: [{ rel: "canonical", href: "https://zighresume.com/experience" }],
     meta: [
+      { name: "robots", content: "index, follow" },
+      { property: "og:url", content: "https://zighresume.com/experience" },
       { title: "Experience | Zigh Rountree-Custer" },
       {
         name: "description",

@@ -6,7 +6,10 @@ import { Fold } from "@/components/ui";
 export const Route = createFileRoute("/certifications")({
   component: CertificationsPage,
   head: () => ({
+    links: [{ rel: "canonical", href: "https://zighresume.com/certifications" }],
     meta: [
+      { name: "robots", content: "index, follow" },
+      { property: "og:url", content: "https://zighresume.com/certifications" },
       { title: "Certifications | Zigh Rountree-Custer" },
       {
         name: "description",
