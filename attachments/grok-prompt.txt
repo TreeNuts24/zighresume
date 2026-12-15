@@ -1,4 +1,4 @@
-Rebuild my existing site (zighresume.com) into a polished, multi-page "master resume" website for me, Zigh Rountree-Custer. Write everything in FIRST PERSON ("I"). Return the FULL code for every file, ready to publish, and organized so I can save it in a public GitHub repository (include a short README.md with a one-paragraph description and how to run it). Keep my existing stack and file structure if you can; keep routes working.
+Rebuild my existing site (zighresume.grok.me) into a polished, multi-page "master resume" website for me, Zigh Rountree-Custer. Write everything in FIRST PERSON ("I"). Return the FULL code for every file, ready to publish, and organized so I can save it in a public GitHub repository (include a short README.md with a one-paragraph description and how to run it). Keep my existing stack and file structure if you can; keep routes working.
 
 THEME
 - Very cybersecurity and app-development themed. Background navy #071422, panels #0C1C30, borders #1C3554, body text #E8EEF6, muted text #B7C6D6.

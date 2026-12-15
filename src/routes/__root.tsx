@@ -47,12 +47,10 @@ export const Route = createRootRoute({
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         { title: "Zigh Rountree-Custer" },
         { name: "description", content: DESCRIPTION },
-        { name: "robots", content: "index, follow" },
         { name: "theme-color", content: "#071422" },
         { property: "og:title", content: "Zigh Rountree-Custer" },
         { property: "og:description", content: DESCRIPTION },
         { property: "og:type", content: "website" },
-        ...(host ? [{ property: "og:url", content: `https://${host}/` }] : []),
         ...(ogImage
           ? [
               { property: "og:image", content: ogImage },
@@ -81,7 +79,6 @@ export const Route = createRootRoute({
       },
       { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-      ...(host ? [{ rel: "canonical", href: `https://${host}/` }] : []),
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
