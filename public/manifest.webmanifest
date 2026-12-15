@@ -1,0 +1,30 @@
+{
+  "name": "Zigh Rountree-Custer · Resume",
+  "short_name": "Zigh",
+  "description": "Zigh Rountree-Custer, 6+ years as a U.S. Marine Corps veteran. A.A. in General Studies (hybrid), Golden Gate University, starting January 2027. Entry-level pentesting, SOC, and apprentice web and app roles. Nashville or remote.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "en",
+  "theme_color": "#071422",
+  "background_color": "#071422",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
