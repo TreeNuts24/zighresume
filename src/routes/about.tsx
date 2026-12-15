@@ -30,7 +30,7 @@ function AboutPage() {
           I served 6+ years as a U.S. Marine Corps infantry mortarman from March 2018 to July 2024 and was honorably discharged. I completed two overseas deployments, in the Indo-Pacific and the Middle East. The work was a crew, a radio, a clock, and full accountability of the gear.
         </p>
         <p>
-          After the Corps I was Security Officer at Archangel Protective Services in Nashville from May 2025 to June 2026. That work was site coverage, incident response, and the written report after.
+          After the Corps I was a Security Officer at Archangel Protective Services in Nashville from May 2025 to June 2026. That work was site coverage, incident response, and the written report after.
         </p>
         <p>
           I am training for entry-level pentesting and SOC analyst work, and I am learning web and app development as an apprentice, not as prior agency work. A.A. in General Studies (hybrid), Golden Gate University, starting January 2027.
