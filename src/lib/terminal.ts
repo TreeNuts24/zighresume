@@ -12,7 +12,7 @@ Reliability under pressure. The report still goes out when the timeline is tight
 
 What I am not
 I am not a senior tester, and I have no agency web or app experience.
-I am starting a Cybersecurity degree at Golden Gate University in January 2027.
+A.A. in General Studies (hybrid), Golden Gate University, starting January 2027.
 I am looking for entry-level pentesting or SOC work, and apprentice web and app work.`;
 
 const METHOD = `How I approach a problem, a lab, or a target
@@ -37,7 +37,7 @@ const ROADMAP = `Near-term plan
 Primary: entry-level penetration testing and offensive security.
 Backup: entry-level SOC analyst.
 Also: entry-level or apprentice web and app development. Active learning, not a past job.
-School: starting a Cybersecurity degree at Golden Gate University in January 2027.
+School: A.A. in General Studies (hybrid), Golden Gate University, starting January 2027.
 Practice: TryHackMe and a home lab, ongoing. NexGenT NCSA and FSNA are already complete.`;
 
 const FLAG = `FLAG{document-verify-report}
@@ -47,7 +47,7 @@ If that is the junior you want on a team, email zghaykub@gmail.com and take 10 m
 
 const ABOUT = `Zigh Rountree-Custer
 6+ years as a U.S. Marine Corps veteran. Infantry mortarman, March 2018 to July 2024. Honorable discharge.
-Starting a Cybersecurity degree at Golden Gate University in January 2027. Starting, not finished.
+A.A. in General Studies (hybrid), Golden Gate University, starting January 2027. Starting, not finished.
 Primary target: entry-level penetration testing and SOC analyst roles.
 Secondary: entry-level web and app development. Active learning, not prior agency work.
 Nashville, TN. Open to Nashville, Middle Tennessee, or remote.`;
@@ -90,17 +90,17 @@ Tools in rotation: Nmap, OpenVAS, Wireshark, Burp Suite, OWASP ZAP, hashcat, Ver
 const LAB_METHOD = `Lab method
 Scope the box. Recon before exploitation. Save the command and the output.
 Verify the finding on the same isolated target. Write what is proven and what is only a guess.
-NexGenT NCSA, September 2026, ended in a written evidence report.`;
+NexGenT NCSA hands-on labs, September 2026, ended in a written evidence report. The NCSA credential was issued in October 2026.`;
 
 const LAB_TRACK = `Learning track
 Done: NexGenT Full Stack Network Associate, September 2026.
 Done: NexGenT Cyber Security Associate, October 2026, including the hands-on labs.
 Done: TryHackMe Pre Security, September 2026.
-Next: keep the home lab and TryHackMe reps going while the Golden Gate University Cybersecurity degree starts in January 2027.
+Next: keep the home lab and TryHackMe reps going. A.A. in General Studies (hybrid), Golden Gate University, starting January 2027.
 Open slot: a public lab write-up. Nothing is invented in that slot yet.`;
 
 const EDUCATION = `Education
-Golden Gate University. Cybersecurity degree. Starting January 2027. Not finished.
+A.A. in General Studies (hybrid), Golden Gate University, starting January 2027. Not finished.
 NexGenT Full Stack Network Associate, September 2026.
 NexGenT Cyber Security Associate, October 2026.
 TryHackMe Pre Security, completed September 2026.
@@ -430,7 +430,7 @@ export function exec(state: TermState, raw: string, history: string[] = []): Exe
       state,
       output: [
         "Zigh Rountree-Custer. 6+ years as a U.S. Marine Corps veteran.",
-        "Starting a Cybersecurity degree at Golden Gate University in January 2027.",
+        "A.A. in General Studies (hybrid), Golden Gate University, starting January 2027.",
         "Entry-level pentesting and SOC. Apprentice web and app work.",
       ],
     };
@@ -442,7 +442,7 @@ export function exec(state: TermState, raw: string, history: string[] = []): Exe
       output: [
         "Zigh Rountree-Custer",
         "6+ years as a U.S. Marine Corps veteran. Infantry mortarman, 2018 to 2024. Honorable discharge.",
-        "Starting a Cybersecurity degree at Golden Gate University in January 2027.",
+        "A.A. in General Studies (hybrid), Golden Gate University, starting January 2027.",
         "Primary: entry-level penetration testing and SOC analyst.",
         "Secondary: entry-level web and app development. Active learning, not prior agency work.",
         "Nashville / Middle TN or remote. zghaykub@gmail.com",

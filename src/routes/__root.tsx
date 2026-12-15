@@ -5,7 +5,7 @@ import { NotFound } from "@/components/not-found";
 import appCss from "../styles.css?url";
 
 const DESCRIPTION =
-  "Zigh Rountree-Custer, 6+ years as a U.S. Marine Corps veteran starting a Cybersecurity degree at Golden Gate University in January 2027. Entry-level pentesting, SOC, and apprentice web and app roles. Nashville or remote.";
+  "Zigh Rountree-Custer, 6+ years as a U.S. Marine Corps veteran. A.A. in General Studies (hybrid), Golden Gate University, starting January 2027. Entry-level pentesting, SOC, and apprentice web and app roles. Nashville or remote.";
 
 function publicAppHost(raw: string | undefined) {
   const host = String(raw ?? "")
@@ -33,7 +33,7 @@ function shareHost() {
     const fromWindow = publicAppHost(window.location.hostname);
     if (fromWindow) return fromWindow;
   }
-  return "zighresume.grok.me";
+  return "zighresume.com";
 }
 
 export const Route = createRootRoute({

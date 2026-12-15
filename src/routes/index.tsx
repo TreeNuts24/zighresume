@@ -12,7 +12,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "6+ years as a U.S. Marine Corps veteran starting a Cybersecurity degree at Golden Gate University in January 2027. Entry-level pentesting, SOC analyst, and apprentice web and app roles. Nashville or remote.",
+          "6+ years as a U.S. Marine Corps veteran. A.A. in General Studies (hybrid), Golden Gate University, starting January 2027. Entry-level pentesting, SOC analyst, and apprentice web and app roles. Nashville or remote.",
       },
     ],
   }),
@@ -82,7 +82,7 @@ function HomePage() {
         <p className="font-mono text-sm text-crimson-text">U.S. Marine Corps veteran, moving into tech</p>
         <h1 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Zigh Rountree-Custer</h1>
         <p className="mt-3 max-w-3xl text-lg">
-          Starting a Cybersecurity degree at Golden Gate University in January 2027. Looking for entry-level offensive security and SOC work, plus apprentice web and app roles.
+          A.A. in General Studies (hybrid), Golden Gate University, starting January 2027. Looking for entry-level offensive security and SOC work, plus apprentice web and app roles.
         </p>
         <LiveProjectStrip />
         <ul className="mt-4 flex flex-wrap gap-2">
@@ -202,7 +202,7 @@ function HomePage() {
           <article className="card p-4 sm:p-5">
             <p className="font-mono text-xs text-signal">Starting January 2027</p>
             <h3 className="mt-2 text-lg font-semibold">Golden Gate University</h3>
-            <p className="mt-2">Cybersecurity degree. Starting, not finished.</p>
+            <p className="mt-2">A.A. in General Studies (hybrid), Golden Gate University, starting January 2027. Not finished.</p>
           </article>
           <article className="card p-4 sm:p-5">
             <p className="font-mono text-xs text-signal">Completed 2026</p>
