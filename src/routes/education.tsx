@@ -4,12 +4,15 @@ import { Shell } from "@/components/shell";
 export const Route = createFileRoute("/education")({
   component: EducationPage,
   head: () => ({
+    links: [{ rel: "canonical", href: "https://zighresume.com/education" }],
     meta: [
+      { name: "robots", content: "index, follow" },
+      { property: "og:url", content: "https://zighresume.com/education" },
       { title: "Education | Zigh Rountree-Custer" },
       {
         name: "description",
         content:
-          "Starting a Cybersecurity degree at Golden Gate University in January 2027. Penn Foster diploma. NexGenT programs completed in 2026.",
+          "A.A. in General Studies (hybrid), Golden Gate University, starting January 2027. Penn Foster diploma. NexGenT programs completed in 2026.",
       },
     ],
   }),
@@ -24,7 +27,7 @@ function EducationPage() {
         <article className="card p-4 sm:p-5">
           <p className="font-mono text-xs text-signal">Upcoming</p>
           <h2 className="mt-2 text-xl font-semibold">Golden Gate University</h2>
-          <p className="mt-2">Cybersecurity degree, starting January 2027. Not finished.</p>
+          <p className="mt-2">A.A. in General Studies (hybrid), Golden Gate University, starting January 2027. Not finished.</p>
         </article>
         <article className="card p-4 sm:p-5">
           <h2 className="text-xl font-semibold">Penn Foster High School</h2>

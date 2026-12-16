@@ -82,7 +82,7 @@ export const SERVICE = [
 
 export const JOBS = [
   {
-    role: "Patrol Operations Lieutenant",
+    role: "Security Officer",
     org: "Archangel Protective Services, Nashville, TN",
     when: "May 2025 to Jun 2026",
     tags: ["Security", "Leadership"],

@@ -1,11 +1,9 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { AuthProvider } from "@/lib/auth/provider";
-import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { NotFound } from "@/components/not-found";
 import appCss from "../styles.css?url";
 
 const DESCRIPTION =
-  "Zigh Rountree-Custer, 6+ years as a U.S. Marine Corps veteran starting a Cybersecurity degree at Golden Gate University in January 2027. Entry-level pentesting, SOC, and apprentice web and app roles. Nashville or remote.";
+  "Zigh Rountree-Custer, 6+ years as a U.S. Marine Corps veteran. A.A. in General Studies (hybrid), Golden Gate University, starting January 2027. Entry-level pentesting, SOC, and apprentice web and app roles. Nashville or remote.";
 
 function publicAppHost(raw: string | undefined) {
   const host = String(raw ?? "")
@@ -33,7 +31,7 @@ function shareHost() {
     const fromWindow = publicAppHost(window.location.hostname);
     if (fromWindow) return fromWindow;
   }
-  return "zighresume.grok.me";
+  return "zighresume.com";
 }
 
 export const Route = createRootRoute({
@@ -47,12 +45,10 @@ export const Route = createRootRoute({
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         { title: "Zigh Rountree-Custer" },
         { name: "description", content: DESCRIPTION },
-        { name: "robots", content: "index, follow" },
         { name: "theme-color", content: "#071422" },
         { property: "og:title", content: "Zigh Rountree-Custer" },
         { property: "og:description", content: DESCRIPTION },
         { property: "og:type", content: "website" },
-        ...(host ? [{ property: "og:url", content: `https://${host}/` }] : []),
         ...(ogImage
           ? [
               { property: "og:image", content: ogImage },
@@ -70,21 +66,24 @@ export const Route = createRootRoute({
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: "Zigh Rountree-Custer" },
         { name: "twitter:description", content: DESCRIPTION },
+        { name: "apple-mobile-web-app-title", content: "Zigh Rountree-Custer" },
+        { name: "apple-mobile-web-app-status-bar-style", content: "black" },
         ...(ogImage ? [{ name: "twitter:image", content: ogImage }] : []),
       ],
       links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap",
-      },
-      { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-      ...(host ? [{ rel: "canonical", href: `https://${host}/` }] : []),
-      { rel: "stylesheet", href: appCss },
-      { rel: "manifest", href: "/__grok/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
+        // Self-hosted IBM Plex Sans: the h1 (LCP text) uses it, so preload it.
+        {
+          rel: "preload",
+          href: "/fonts/ibm-plex-sans-var-latin.woff2",
+          as: "font",
+          type: "font/woff2",
+          crossOrigin: "anonymous",
+        },
+        { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
+        { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+        { rel: "stylesheet", href: appCss },
+        { rel: "manifest", href: "/manifest.webmanifest" },
+        { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       ],
     };
   },
@@ -94,10 +93,7 @@ export const Route = createRootRoute({
         <HeadContent />
       </head>
       <body>
-        <PreviewHostBridge />
-        <AuthProvider>
-          <Outlet />
-        </AuthProvider>
+        <Outlet />
         <Scripts />
       </body>
     </html>

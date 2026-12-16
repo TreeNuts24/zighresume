@@ -6,12 +6,15 @@ import { Fold } from "@/components/ui";
 export const Route = createFileRoute("/about")({
   component: AboutPage,
   head: () => ({
+    links: [{ rel: "canonical", href: "https://zighresume.com/about" }],
     meta: [
+      { name: "robots", content: "index, follow" },
+      { property: "og:url", content: "https://zighresume.com/about" },
       { title: "About | Zigh Rountree-Custer" },
       {
         name: "description",
         content:
-          "Infantry mortarman, U.S. Marine Corps, March 2018 to July 2024. Starting a Cybersecurity degree at Golden Gate University in January 2027.",
+          "Infantry mortarman, U.S. Marine Corps, March 2018 to July 2024. A.A. in General Studies (hybrid), Golden Gate University, starting January 2027.",
       },
     ],
   }),
@@ -27,10 +30,10 @@ function AboutPage() {
           I served 6+ years as a U.S. Marine Corps infantry mortarman from March 2018 to July 2024 and was honorably discharged. I completed two overseas deployments, in the Indo-Pacific and the Middle East. The work was a crew, a radio, a clock, and full accountability of the gear.
         </p>
         <p>
-          After the Corps I was Patrol Operations Lieutenant at Archangel Protective Services in Nashville from May 2025 to June 2026. That work was site coverage, incident response, and the written report after.
+          After the Corps I was a Security Officer at Archangel Protective Services in Nashville from May 2025 to June 2026. That work was site coverage, incident response, and the written report after.
         </p>
         <p>
-          I am training for entry-level pentesting and SOC analyst work, and I am learning web and app development as an apprentice, not as prior agency work. I am starting a Cybersecurity degree at Golden Gate University in January 2027.
+          I am training for entry-level pentesting and SOC analyst work, and I am learning web and app development as an apprentice, not as prior agency work. A.A. in General Studies (hybrid), Golden Gate University, starting January 2027.
         </p>
       </div>
       <h2 className="mt-10 text-2xl font-semibold">Service</h2>

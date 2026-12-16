@@ -1,7 +1,7 @@
 # Zigh Ghaykub | Cybersecurity & Web Development Resume
 
-**Live site:** https://zighresume.grok.me  
-**PDF resume:** https://zighresume.grok.me/resume.pdf
+**Live site:** https://zighresume.com  
+**PDF resume:** https://zighresume.com/resume.pdf
 
 A fast, recruiter-ready multi-page resume website for Zigh Ghaykub—a U.S. Marine Corps veteran (6+ years of service) transitioning into **Penetration Testing** and **SOC Analysis**, starting his **Cybersecurity degree at Golden Gate University in January 2027**, with **web and app development** as an active learning focus.
 
@@ -58,7 +58,7 @@ public/
 
 ## Links
 
-- **Live Site:** https://zighresume.grok.me
+- **Live Site:** https://zighresume.com
 - **Email:** zghaykub@gmail.com
 - **LinkedIn:** https://www.linkedin.com/in/zighrountreecuster
 - **GitHub:** https://github.com/TreeNuts24

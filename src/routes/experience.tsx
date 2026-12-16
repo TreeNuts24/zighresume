@@ -9,12 +9,15 @@ const FILTERS = ["All", "Security", "Leadership", "Coaching"] as const;
 export const Route = createFileRoute("/experience")({
   component: ExperiencePage,
   head: () => ({
+    links: [{ rel: "canonical", href: "https://zighresume.com/experience" }],
     meta: [
+      { name: "robots", content: "index, follow" },
+      { property: "og:url", content: "https://zighresume.com/experience" },
       { title: "Experience | Zigh Rountree-Custer" },
       {
         name: "description",
         content:
-          "Patrol Operations Lieutenant at Archangel Protective Services, Marine Corps service as an infantry mortarman, and gymnastics coaching.",
+          "Security Officer at Archangel Protective Services, Marine Corps service as an infantry mortarman, and gymnastics coaching.",
       },
     ],
   }),
