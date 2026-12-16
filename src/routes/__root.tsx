@@ -46,6 +46,7 @@ export const Route = createRootRoute({
         { title: "Zigh Rountree-Custer" },
         { name: "description", content: DESCRIPTION },
         { name: "theme-color", content: "#071422" },
+        { name: "color-scheme", content: "light dark" },
         { property: "og:title", content: "Zigh Rountree-Custer" },
         { property: "og:description", content: DESCRIPTION },
         { property: "og:type", content: "website" },
