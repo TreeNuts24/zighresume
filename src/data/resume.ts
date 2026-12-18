@@ -21,7 +21,7 @@ export const JUMPS = [
 ] as const;
 
 export const CONTACT = {
-  email: "zghaykub@gmail.com",
+  email: "zighsecdev@gmail.com",
   resume: "/resume.pdf",
 } as const;
 

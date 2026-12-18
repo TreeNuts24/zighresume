@@ -43,7 +43,7 @@ Practice: TryHackMe and a home lab, ongoing. NexGenT NCSA and FSNA are already c
 const FLAG = `FLAG{document-verify-report}
 You found the hidden file.
 I write the scope down, I verify the result, and I keep the report clean.
-If that is the junior you want on a team, email zghaykub@gmail.com and take 10 minutes.`;
+If that is the junior you want on a team, email zighsecdev@gmail.com and take 10 minutes.`;
 
 const ABOUT = `Zigh Rountree-Custer
 6+ years as a U.S. Marine Corps veteran. Infantry mortarman, March 2018 to July 2024. Honorable discharge.
@@ -127,7 +127,7 @@ Expert Rifle Qualification Badge (2)
 Marksman Pistol Qualification Badge`;
 
 const CONTACT = `Contact
-Email: zghaykub@gmail.com
+Email: zighsecdev@gmail.com
 GitHub: https://github.com/TreeNuts24
 LinkedIn: https://www.linkedin.com/in/zighrountreecuster
 TryHackMe: https://tryhackme.com/p/zghaykub
@@ -445,7 +445,7 @@ export function exec(state: TermState, raw: string, history: string[] = []): Exe
         "A.A. in General Studies (hybrid), Golden Gate University, starting January 2027.",
         "Primary: entry-level penetration testing and SOC analyst.",
         "Secondary: entry-level web and app development. Active learning, not prior agency work.",
-        "Nashville / Middle TN or remote. zghaykub@gmail.com",
+        "Nashville / Middle TN or remote. zighsecdev@gmail.com",
         "Read about.txt, skills/, labs/, military/, education.txt, and contact.txt.",
       ],
     };

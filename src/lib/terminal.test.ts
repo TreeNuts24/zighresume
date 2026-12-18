@@ -20,7 +20,7 @@ test("ls hides dotfiles until -la, and long listings name the owner", () => {
 
 test("hidden files live in one place and find understands paths", () => {
   const flag = exec(root, "cat .flag.txt");
-  assert.ok(flag.output.some((line) => line.includes("zghaykub@gmail.com")));
+  assert.ok(flag.output.some((line) => line.includes("zighsecdev@gmail.com")));
   const found = exec(root, "find flag").output;
   const paths = new Set(found.map((line) => line.split(": ")[0]));
   assert.equal(paths.size, 1);
@@ -42,7 +42,7 @@ test("hidden files live in one place and find understands paths", () => {
 test("cat, grep, and unknown flags", () => {
   const both = exec(root, "cat about.txt contact.txt").output.join("\n");
   assert.match(both, /Golden Gate University/);
-  assert.match(both, /zghaykub@gmail.com/);
+  assert.match(both, /zighsecdev@gmail.com/);
   assert.match(exec(root, "grep -i pentest").output.join("\n"), /pentesting/i);
   assert.match(exec(root, "whoami --foo").output[0], /unknown option/);
   assert.match(exec(root, "ls -z").output[0], /unknown option/);
@@ -60,7 +60,7 @@ test("whoami, skills, and contact stay on the public record", () => {
   assert.match(deep.join("\n"), /Nmap/);
   assert.match(deep.join("\n"), /Not prior agency work/);
   const contact = exec(root, "contact").output.join("\n");
-  assert.match(contact, /zghaykub@gmail.com/);
+  assert.match(contact, /zighsecdev@gmail.com/);
   assert.doesNotMatch(contact, /753-2018/);
 });
 
