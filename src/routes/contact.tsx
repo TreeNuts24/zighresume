@@ -13,7 +13,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Email zghaykub@gmail.com. Entry-level pentesting, SOC analyst, and apprentice web and app roles in Nashville, TN or remote.",
+          "Email zighsecdev@gmail.com. Entry-level pentesting, SOC analyst, and apprentice web and app roles in Nashville, TN or remote.",
       },
     ],
   }),
