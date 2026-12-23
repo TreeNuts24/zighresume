@@ -59,7 +59,7 @@ public/
 ## Links
 
 - **Live Site:** https://zighresume.com
-- **Email:** zghaykub@gmail.com
+- **Email:** zighsecdev@gmail.com
 - **LinkedIn:** https://www.linkedin.com/in/zighrountreecuster
 - **GitHub:** https://github.com/TreeNuts24
 - **TryHackMe:** https://tryhackme.com/p/zghaykub
